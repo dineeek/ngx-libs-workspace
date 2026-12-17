@@ -7,13 +7,16 @@
   "tags": [],
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:browser",
+      "executor": "@angular/build:application",
       "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
       "options": {
-        "outputPath": "dist/apps/playground",
+        "outputPath": {
+          "base": "dist/apps/playground",
+          "browser": ""
+        },
         "index": "apps/playground/src/index.html",
-        "main": "apps/playground/src/main.ts",
-        "polyfills": "apps/playground/src/polyfills.ts",
+        "polyfills": ["apps/playground/src/polyfills.ts"],
         "tsConfig": "apps/playground/tsconfig.app.json",
         "inlineStyleLanguage": "scss",
         "assets": [
@@ -23,7 +26,8 @@
         ],
         "styles": ["apps/playground/src/styles.scss"],
         "scripts": [],
-        "allowedCommonJsDependencies": ["prismjs"]
+        "allowedCommonJsDependencies": ["prismjs"],
+        "browser": "apps/playground/src/main.ts"
       },
       "configurations": {
         "production": {
@@ -48,18 +52,17 @@
           "outputHashing": "all"
         },
         "development": {
-          "buildOptimizer": false,
           "optimization": false,
-          "vendorChunk": true,
           "extractLicenses": false,
           "sourceMap": true,
           "namedChunks": true
         }
-      },
-      "defaultConfiguration": "production"
+      }
     },
     "serve": {
-      "executor": "@angular-devkit/build-angular:dev-server",
+      "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "continuous": true,
       "configurations": {
         "production": {
           "buildTarget": "playground:build:production"
@@ -67,12 +70,10 @@
         "development": {
           "buildTarget": "playground:build:development"
         }
-      },
-      "defaultConfiguration": "development",
-      "continuous": true
+      }
     },
     "extract-i18n": {
-      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "executor": "@angular/build:extract-i18n",
       "options": {
         "buildTarget": "playground:build"
       }
