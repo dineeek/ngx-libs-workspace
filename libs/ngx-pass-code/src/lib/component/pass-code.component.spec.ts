@@ -941,4 +941,17 @@ describe('PassCodeComponent — edge cases', () => {
       expect(el.maxLength).toBe(1)
     }
   })
+
+  it('emits touch on blur', () => {
+    const fixture = TestBed.createComponent(PassCodeComponent)
+    const onTouch = jest.fn()
+    fixture.componentInstance.touch.subscribe(onTouch)
+    fixture.componentRef.setInput('length', 5)
+    fixture.detectChanges()
+    fixture.nativeElement
+      .querySelector('input')
+      .dispatchEvent(new Event('blur'))
+
+    expect(onTouch).toHaveBeenCalledTimes(1)
+  })
 })

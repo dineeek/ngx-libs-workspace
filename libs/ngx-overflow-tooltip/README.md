@@ -3,8 +3,8 @@
 A reactive Angular standalone directive that detects when a host element's text
 is **ellipsized / truncated** and exposes a typed `isTruncated` signal — so a
 tooltip, "Read more" button, or any other reveal affordance only shows when the
-visible content is actually clipped. Built for Angular 21 / signals / zoneless.
-No `@angular/material` peer dependency.
+visible content is actually clipped. Built for Angular 21 and 22 / signals /
+zoneless. No `@angular/material` peer dependency.
 
 ![ngx-overflow-tooltip](./screenshots/02-multi-line.png)
 
@@ -66,7 +66,7 @@ hasn't been touched since 2022 (Angular 11). The closely-named
 npm install ngx-overflow-tooltip
 ```
 
-Peer dependencies: `@angular/common`, `@angular/core` (both `>=21.0.0 <22.0.0`).
+Peer dependencies: `@angular/common`, `@angular/core` (both `>=21.0.0 <23.0.0`).
 
 ## Usage
 

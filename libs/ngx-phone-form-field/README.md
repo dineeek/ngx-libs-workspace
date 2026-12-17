@@ -2,7 +2,7 @@
 
 A reactive Angular custom form control for **international phone numbers** —
 country picker with flags + national-number input rendered as a single field,
-exposed as one E.164 string. Built on **Angular 21 Signal Forms**
+exposed as one E.164 string. Built on **Angular Signal Forms**
 (`FormValueControl`) with no `ControlValueAccessor`, no Angular Material, no
 CDK.
 
@@ -45,8 +45,8 @@ CDK.
   [`country-flag-icons`](https://www.npmjs.com/package/country-flag-icons)
 - Tree-shakable (`sideEffects: false`)
 
-> `@angular/forms/signals` is marked `@experimental 21.0.0`. Consumers of
-> `ngx-phone-form-field@1.x` adopt the same experimental surface.
+> On Angular 21, `@angular/forms/signals` is still marked `@experimental`. It is
+> public API from Angular 22.
 
 ## At a glance
 
@@ -65,7 +65,7 @@ npm install ngx-phone-form-field
 — no extra install needed.
 
 Peer dependencies: `@angular/common`, `@angular/core`, `@angular/forms` (all
-`>=21.0.0 <22.0.0`).
+`>=21.0.0 <23.0.0`).
 
 ## Usage
 
@@ -350,6 +350,7 @@ schema — bind them directly only when using the component without `[formField]
 | `readonly` (schema-driven) | `boolean`                                          | `false`            | Render read-only — locks the input and the picker, hides the reset button.                 |
 | `required` (schema-driven) | `boolean`                                          | `false`            | Show the required marker on the label.                                                     |
 | `touched` (schema-driven)  | `boolean`                                          | `false`            | Marks the field as touched — flips the invalid styling on when paired with `errors`.       |
+| `touch` (output)           | `void`                                             | —                  | Emits when an input loses focus. Angular 22 uses it to mark the form field as touched.     |
 | `errors` (schema-driven)   | `readonly ValidationError.WithOptionalFieldTree[]` | `[]`               | Error list. Non-empty + touched paints the field red.                                      |
 
 ## Public API

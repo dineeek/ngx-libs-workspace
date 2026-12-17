@@ -6,6 +6,7 @@ import {
   ElementRef,
   input,
   model,
+  output,
   untracked,
   viewChild
 } from '@angular/core'
@@ -77,6 +78,7 @@ export class TimeRangeFormFieldComponent implements FormValueControl<ITimeRange 
   readonly value = model<ITimeRange | null>(null)
   readonly disabled = input(false)
   readonly touched = model(false)
+  readonly touch = output<void>()
   readonly errors = input<readonly ValidationError.WithOptionalFieldTree[]>([])
 
   protected readonly isInvalid = computed(
@@ -146,6 +148,7 @@ export class TimeRangeFormFieldComponent implements FormValueControl<ITimeRange 
 
   protected onBlur(): void {
     this.touched.set(true)
+    this.touch.emit()
   }
 
   protected reset(): void {

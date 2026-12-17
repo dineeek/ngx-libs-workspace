@@ -541,4 +541,53 @@ describe('TimeRangeFormFieldComponent — schema-driven [formField]', () => {
       expect(input.disabled).toBe(false)
     }
   })
+
+  it('marks the form field touched and shows its error on blur', async () => {
+    await TestBed.configureTestingModule({
+      imports: [RequiredHostComponent]
+    }).compileComponents()
+    const fixture = TestBed.createComponent(RequiredHostComponent)
+    const host: HTMLElement = fixture.nativeElement
+    const { field } = fixture.componentInstance
+    fixture.detectChanges()
+    expect(field().touched()).toBe(false)
+    expect(host.querySelector('.field--invalid')).toBeNull()
+
+    host.querySelector('.field__input')?.dispatchEvent(new Event('blur'))
+    fixture.detectChanges()
+
+    expect(field().touched()).toBe(true)
+    expect(host.querySelector('.field--invalid')).not.toBeNull()
+  })
+
+  it('clears the form value on reset and keeps the field touched', async () => {
+    await TestBed.configureTestingModule({
+      imports: [RequiredHostComponent]
+    }).compileComponents()
+    const fixture = TestBed.createComponent(RequiredHostComponent)
+    const host: HTMLElement = fixture.nativeElement
+    const { field, value } = fixture.componentInstance
+    value.set({ start: '09:00', end: '10:00' })
+    fixture.detectChanges()
+
+    host.querySelector('.field__input')?.dispatchEvent(new Event('blur'))
+    host.querySelector<HTMLButtonElement>('.field__reset')?.click()
+    fixture.detectChanges()
+
+    expect(value()).toBeNull()
+    expect(field().touched()).toBe(true)
+    expect(host.querySelector('.field--invalid')).not.toBeNull()
+  })
+
+  it('emits touch on blur', () => {
+    const fixture = TestBed.createComponent(TimeRangeFormFieldComponent)
+    const onTouch = jest.fn()
+    fixture.componentInstance.touch.subscribe(onTouch)
+    fixture.detectChanges()
+    fixture.nativeElement
+      .querySelector('input')
+      .dispatchEvent(new Event('blur'))
+
+    expect(onTouch).toHaveBeenCalledTimes(1)
+  })
 })

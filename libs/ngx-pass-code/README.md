@@ -2,7 +2,7 @@
 
 A reactive Angular custom form control for **OTP / pass-code** input — one box
 per character, with validation, autofocus, autoblur and paste-anywhere support.
-Built on **Angular 21 Signal Forms** (`FormValueControl`) with no
+Built on **Angular Signal Forms** (`FormValueControl`) with no
 `ControlValueAccessor`, no Angular Material, no third-party runtime
 dependencies.
 
@@ -39,8 +39,8 @@ dependencies.
 - Tree-shakable (`sideEffects: false`)
 - Zero runtime dependencies
 
-> `@angular/forms/signals` is marked `@experimental 21.0.0`. Consumers of
-> `ngx-pass-code@2.x` adopt the same experimental surface.
+> On Angular 21, `@angular/forms/signals` is still marked `@experimental`. It is
+> public API from Angular 22.
 
 ## At a glance
 
@@ -60,10 +60,10 @@ npm install ngx-pass-code
 | Library version | Angular    | Forms API                               |
 | --------------- | ---------- | --------------------------------------- |
 | `1.x`           | `>=12 <18` | Reactive Forms (`ControlValueAccessor`) |
-| `2.x`           | `>=21 <22` | Signal Forms (`FormValueControl`)       |
+| `2.x`           | `>=21 <23` | Signal Forms (`FormValueControl`)       |
 
 Peer dependencies for `2.x`: `@angular/common`, `@angular/core`,
-`@angular/forms` `>=21.0.0 <22.0.0`, `rxjs ^7.8.0`.
+`@angular/forms` `>=21.0.0 <23.0.0`, `rxjs ^7.8.0`.
 
 ## Usage
 
@@ -117,10 +117,10 @@ All inputs are signal inputs (`input()`):
 | `autocomplete` | `string`                                                                              | `''`     | Mirrored to the `autocomplete` attribute on every slot. Use `'one-time-code'` to opt into Safari/iOS SMS-OTP autofill. Empty string = no attribute.    |
 | `inputmode`    | `'text' \| 'numeric' \| 'decimal' \| 'tel' \| 'search' \| 'email' \| 'url' \| 'none'` | `''`     | Mirrored to the `inputmode` attribute on every slot. Use `'numeric'` to get the digits-only on-screen keyboard on mobile. Empty string = no attribute. |
 
-The `value` (model signal), `touched` (model signal), `disabled`, and `errors`
-properties are bound automatically by the `[formField]` directive from the
-parent `form()`. You can still bind `[(value)]` directly if you are not using
-Signal Forms.
+The `value` (model signal), `touched` (model signal), `touch` (output),
+`disabled`, and `errors` properties are bound automatically by the `[formField]`
+directive from the parent `form()`. You can still bind `[(value)]` directly if
+you are not using Signal Forms.
 
 ### SMS one-time-code autofill
 
