@@ -46,6 +46,26 @@ test('pass code fills box by box and updates the form', async ({ page }) => {
   await expect(card.getByText('Touched', { exact: true })).toBeVisible()
 })
 
+test('typing replaces a prefilled pass code after a click', async ({
+  page
+}) => {
+  await page.goto('/ngx-pass-code')
+  const card = demoCard(page, 'Text code')
+  const first = card.locator('ngx-pass-code input').first()
+
+  await expect(card.locator('.chip--value')).toHaveText('value: "76"')
+  await expect(first).toBeFocused()
+
+  await first.click()
+
+  await expect(first).toHaveJSProperty('selectionStart', 0)
+  await expect(first).toHaveJSProperty('selectionEnd', 1)
+
+  await page.keyboard.type('hello')
+
+  await expect(card.locator('.chip--value')).toHaveText('value: "HELLO"')
+})
+
 test('numeric range validates order, marks touched and resets', async ({
   page
 }) => {
