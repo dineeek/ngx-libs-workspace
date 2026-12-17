@@ -36,6 +36,8 @@ jobs:
   affected:
     needs: setup
     runs-on: ubuntu-latest
+    env:
+      NX_DB_NAME: ci
     strategy:
       fail-fast: false
       matrix:
@@ -59,7 +61,9 @@ jobs:
       - name: Cache Nx local computation cache
         uses: actions/cache@v6
         with:
-          path: .nx/cache
+          path: |
+            .nx/cache
+            .nx/workspace-data/ci-v6.db
           key:
             nx-${{ matrix.target }}-${{ runner.os }}-${{
             hashFiles('pnpm-lock.yaml', 'nx.json') }}-${{ github.sha }}
