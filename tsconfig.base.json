@@ -24,7 +24,11 @@
         "libs/ngx-time-range-form-field/src/index.ts"
       ],
       "ngx-overflow-tooltip": ["libs/ngx-overflow-tooltip/src/index.ts"]
-    }
+    },
+    "strict": false,
+    "noUncheckedSideEffectImports": false,
+    "types": ["*"],
+    "esModuleInterop": false
   },
   "exclude": ["node_modules", "tmp"]
 }
