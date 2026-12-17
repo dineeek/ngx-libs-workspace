@@ -6,6 +6,18 @@ are generated automatically by
 [release-please](https://github.com/googleapis/release-please) from
 [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [2.2.0](https://github.com/dineeek/ngx-libs-workspace/compare/ngx-pass-code@2.1.0...ngx-pass-code@2.2.0) (2026-12-17)
+
+
+### Features
+
+* support angular 22 in all libraries ([925a318](https://github.com/dineeek/ngx-libs-workspace/commit/925a318f1c16a185473b0c6577b37054f071d055))
+
+
+### Bug Fixes
+
+* **ngx-pass-code:** keep the selection after a click ([ce40ec1](https://github.com/dineeek/ngx-libs-workspace/commit/ce40ec194ec1f883645315b2f79afc828b533f00))
+
 ## [2.1.0](https://github.com/dineeek/ngx-libs-workspace/compare/ngx-pass-code@2.0.0...ngx-pass-code@2.1.0) (2026-04-25)
 
 Quality pass — adoption-focused additions plus a few internal cleanups
