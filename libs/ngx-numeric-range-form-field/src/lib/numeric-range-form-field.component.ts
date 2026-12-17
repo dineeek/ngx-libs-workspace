@@ -4,13 +4,18 @@ import {
   computed,
   effect,
   ElementRef,
+  inject,
   input,
   model,
   output,
   untracked,
   viewChild
 } from '@angular/core'
-import type { FormValueControl, ValidationError } from '@angular/forms/signals'
+import {
+  FORM_FIELD,
+  type FormValueControl,
+  type ValidationError
+} from '@angular/forms/signals'
 import { INumericRange } from './numeric-range.model'
 
 @Component({
@@ -111,6 +116,11 @@ export class NumericRangeFormFieldComponent implements FormValueControl<INumeric
   private lastMinEmitted: number | null = null
   private lastMaxEmitted: number | null = null
 
+  private readonly formField = inject(FORM_FIELD, {
+    self: true,
+    optional: true
+  })
+
   constructor() {
     effect(() => {
       const v = this.value()
@@ -150,9 +160,14 @@ export class NumericRangeFormFieldComponent implements FormValueControl<INumeric
     this.touch.emit()
   }
 
-  protected reset(): void {
+  protected onReset(): void {
     this.value.set(null)
     this.touched.set(false)
+
+    // FieldState.reset() also clears dirty, but clearing a value is a user change.
+    const field = this.formField?.state()
+    field?.reset(null)
+    field?.markAsDirty()
   }
 
   private patch(partial: Partial<INumericRange>): void {

@@ -56,7 +56,7 @@ npm install ngx-numeric-range-form-field
 ```
 
 Peer dependencies: `@angular/common`, `@angular/core`, `@angular/forms` (all
-`>=21.0.0 <23.0.0`).
+`>=21.0.7 <23.0.0`).
 
 ## Usage
 

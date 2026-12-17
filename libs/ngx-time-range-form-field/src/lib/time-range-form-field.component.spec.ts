@@ -6,6 +6,7 @@ import {
   FormField,
   readonly,
   required,
+  submit,
   ValidationError
 } from '@angular/forms/signals'
 import { TimeRangeFormFieldComponent } from './time-range-form-field.component'
@@ -560,7 +561,7 @@ describe('TimeRangeFormFieldComponent — schema-driven [formField]', () => {
     expect(host.querySelector('.field--invalid')).not.toBeNull()
   })
 
-  it('clears the form value on reset and keeps the field touched', async () => {
+  it('returns the form field to untouched but dirty on reset', async () => {
     await TestBed.configureTestingModule({
       imports: [RequiredHostComponent]
     }).compileComponents()
@@ -571,11 +572,52 @@ describe('TimeRangeFormFieldComponent — schema-driven [formField]', () => {
     fixture.detectChanges()
 
     host.querySelector('.field__input')?.dispatchEvent(new Event('blur'))
+    fixture.detectChanges()
     host.querySelector<HTMLButtonElement>('.field__reset')?.click()
     fixture.detectChanges()
 
     expect(value()).toBeNull()
-    expect(field().touched()).toBe(true)
+    expect(field().touched()).toBe(false)
+    expect(field().dirty()).toBe(true)
+  })
+
+  it('has no reset method for Angular 22 to call on a form reset', () => {
+    const fixture = TestBed.createComponent(TimeRangeFormFieldComponent)
+
+    expect('reset' in fixture.componentInstance).toBe(false)
+  })
+
+  it('keeps the value the form resets the field to', () => {
+    const fixture = TestBed.createComponent(RequiredHostComponent)
+    const { field, value } = fixture.componentInstance
+    value.set({ start: '09:00', end: '10:00' })
+    fixture.detectChanges()
+    field().reset({ start: '10:00', end: '12:00' })
+    fixture.detectChanges()
+
+    expect(value()).toEqual({ start: '10:00', end: '12:00' })
+  })
+
+  it('shows the error when the form is submitted after a reset', async () => {
+    await TestBed.configureTestingModule({
+      imports: [RequiredHostComponent]
+    }).compileComponents()
+    const fixture = TestBed.createComponent(RequiredHostComponent)
+    const host: HTMLElement = fixture.nativeElement
+    const { field, value } = fixture.componentInstance
+    value.set({ start: '09:00', end: '10:00' })
+    fixture.detectChanges()
+
+    host.querySelector('.field__input')?.dispatchEvent(new Event('blur'))
+    fixture.detectChanges()
+    host.querySelector<HTMLButtonElement>('.field__reset')?.click()
+    fixture.detectChanges()
+
+    expect(host.querySelector('.field--invalid')).toBeNull()
+
+    await submit(field, async () => undefined)
+    fixture.detectChanges()
+
     expect(host.querySelector('.field--invalid')).not.toBeNull()
   })
 

@@ -73,6 +73,22 @@ test('numeric range validates order, marks touched and resets', async ({
   await expect(from).toHaveValue('')
 })
 
+test('reset returns a required range to untouched', async ({ page }) => {
+  await page.goto('/ngx-numeric-range-form-field')
+  const card = demoCard(page, 'Validated range')
+  const from = card.locator('.field__input').first()
+
+  await from.fill('2')
+  await from.blur()
+
+  await expect(card.getByText('Touched', { exact: true })).toBeVisible()
+
+  await card.getByRole('button', { name: 'Reset range' }).click()
+
+  await expect(card.locator('.chip--value')).toHaveText('value: null')
+  await expect(card.getByText('Untouched', { exact: true })).toBeVisible()
+})
+
 test('time range validates order and marks touched', async ({ page }) => {
   await page.goto('/ngx-time-range-form-field')
   const card = demoCard(page, 'Basic range')
