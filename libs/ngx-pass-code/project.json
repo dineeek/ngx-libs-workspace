@@ -21,15 +21,6 @@
         "development": {}
       }
     },
-    "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/libs/ngx-pass-code"],
-      "options": {
-        "jestConfig": "libs/ngx-pass-code/jest.config.ts",
-        "passWithNoTests": true,
-        "tsConfig": "libs/ngx-pass-code/tsconfig.spec.json"
-      }
-    },
     "test-watch": {
       "executor": "nx:run-commands",
       "options": {

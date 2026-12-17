@@ -21,15 +21,6 @@
         "development": {}
       }
     },
-    "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/libs/ngx-phone-form-field"],
-      "options": {
-        "jestConfig": "libs/ngx-phone-form-field/jest.config.ts",
-        "passWithNoTests": true,
-        "tsConfig": "libs/ngx-phone-form-field/tsconfig.spec.json"
-      }
-    },
     "test-watch": {
       "executor": "nx:run-commands",
       "options": {

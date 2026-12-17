@@ -21,15 +21,6 @@
         "development": {}
       }
     },
-    "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/libs/ngx-overflow-tooltip"],
-      "options": {
-        "jestConfig": "libs/ngx-overflow-tooltip/jest.config.ts",
-        "passWithNoTests": true,
-        "tsConfig": "libs/ngx-overflow-tooltip/tsconfig.spec.json"
-      }
-    },
     "test-watch": {
       "executor": "nx:run-commands",
       "options": {

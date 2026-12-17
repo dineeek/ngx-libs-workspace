@@ -21,15 +21,6 @@
         "development": {}
       }
     },
-    "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/libs/ngx-numeric-range-form-field"],
-      "options": {
-        "jestConfig": "libs/ngx-numeric-range-form-field/jest.config.ts",
-        "passWithNoTests": true,
-        "tsConfig": "libs/ngx-numeric-range-form-field/tsconfig.spec.json"
-      }
-    },
     "test-watch": {
       "executor": "nx:run-commands",
       "options": {
