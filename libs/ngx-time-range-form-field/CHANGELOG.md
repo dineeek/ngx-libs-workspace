@@ -6,6 +6,18 @@ generated automatically by
 [release-please](https://github.com/googleapis/release-please) from
 [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [1.1.0](https://github.com/dineeek/ngx-libs-workspace/compare/ngx-time-range-form-field@1.0.0...ngx-time-range-form-field@1.1.0) (2026-12-17)
+
+
+### Features
+
+* support angular 22 in all libraries ([925a318](https://github.com/dineeek/ngx-libs-workspace/commit/925a318f1c16a185473b0c6577b37054f071d055))
+
+
+### Bug Fixes
+
+* sync the form field state on reset ([f189754](https://github.com/dineeek/ngx-libs-workspace/commit/f1897544317ce2d5669fcdbf059b24cdea167be6))
+
 ## [1.0.0](https://github.com/dineeek/ngx-libs-workspace/compare/ngx-time-range-form-field@0.1.1...ngx-time-range-form-field@1.0.0) (2026-04-28)
 
 ### Miscellaneous Chores
