@@ -27,6 +27,10 @@
     "ngx-numeric-range-form-field:publish:dry-run": "pnpm nx build ngx-numeric-range-form-field --configuration=production && npm publish dist/libs/ngx-numeric-range-form-field --dry-run --access public",
     "ngx-phone-form-field:test:ci": "pnpm jest ngx-phone-form-field --coverage",
     "ngx-phone-form-field:publish:dry-run": "pnpm nx build ngx-phone-form-field --configuration=production && npm publish dist/libs/ngx-phone-form-field --dry-run --access public",
+    "ngx-time-range-form-field:test:ci": "pnpm jest ngx-time-range-form-field --coverage",
+    "ngx-time-range-form-field:publish:dry-run": "pnpm nx build ngx-time-range-form-field --configuration=production && npm publish dist/libs/ngx-time-range-form-field --dry-run --access public",
+    "ngx-overflow-tooltip:test:ci": "pnpm jest ngx-overflow-tooltip --coverage",
+    "ngx-overflow-tooltip:publish:dry-run": "pnpm nx build ngx-overflow-tooltip --configuration=production && npm publish dist/libs/ngx-overflow-tooltip --dry-run --access public",
     "playground:build:prod": "nx build playground --prod --base-href ."
   },
   "private": true,
