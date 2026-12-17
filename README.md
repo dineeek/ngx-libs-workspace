@@ -46,8 +46,9 @@ themable via CSS custom properties, and free of Angular Material, CDK and
 - OnPush change detection, zoneless-friendly setup.
 - Tree-shakable (`sideEffects: false`), npm-published with provenance.
 
-> The form-field libs target `@angular/forms/signals`, which is marked
-> `@experimental 21.0.0`. Consumers adopt the same experimental surface.
+> The libraries support Angular 21 and 22. On Angular 21,
+> `@angular/forms/signals` is still marked `@experimental`. It is public API
+> from Angular 22.
 
 ---
 

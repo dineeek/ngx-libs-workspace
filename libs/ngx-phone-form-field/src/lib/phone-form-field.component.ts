@@ -6,6 +6,7 @@ import {
   ElementRef,
   input,
   model,
+  output,
   signal,
   untracked,
   viewChild
@@ -45,6 +46,7 @@ export class PhoneFormFieldComponent implements FormValueControl<
   readonly value = model<string | null>(null)
   readonly disabled = input(false)
   readonly touched = model(false)
+  readonly touch = output<void>()
   readonly errors = input<readonly ValidationError.WithOptionalFieldTree[]>([])
 
   protected readonly selectedCountry = signal<CountryCode>('US')
@@ -130,6 +132,7 @@ export class PhoneFormFieldComponent implements FormValueControl<
 
   protected onBlur(): void {
     this.touched.set(true)
+    this.touch.emit()
   }
 
   protected reset(): void {

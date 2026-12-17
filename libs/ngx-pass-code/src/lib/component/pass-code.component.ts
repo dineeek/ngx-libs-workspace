@@ -7,6 +7,7 @@ import {
   inject,
   input,
   model,
+  output,
   signal,
   untracked
 } from '@angular/core'
@@ -53,6 +54,7 @@ export class PassCodeComponent implements FormValueControl<PassCodeValue> {
   readonly disabled = input(false)
   readonly errors = input<readonly ValidationError.WithOptionalFieldTree[]>([])
   readonly touched = model(false)
+  readonly touch = output<void>()
 
   protected readonly slotIndices = computed<number[]>(() =>
     Array.from({ length: this.length() }, (_, i) => i)
@@ -182,6 +184,7 @@ export class PassCodeComponent implements FormValueControl<PassCodeValue> {
 
   protected onSlotBlur(): void {
     this.touched.set(true)
+    this.touch.emit()
   }
 
   protected onSlotClick(event: MouseEvent): void {
