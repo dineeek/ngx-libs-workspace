@@ -145,5 +145,6 @@
   ],
   "affected": {
     "legacy": true
-  }
+  },
+  "cacheDirectory": ".nx/cache"
 }
