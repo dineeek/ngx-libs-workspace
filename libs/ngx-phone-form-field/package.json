@@ -3,9 +3,9 @@
   "version": "1.1.0",
   "sideEffects": false,
   "peerDependencies": {
-    "@angular/common": ">=21.0.0 <23.0.0",
-    "@angular/core": ">=21.0.0 <23.0.0",
-    "@angular/forms": ">=21.0.0 <23.0.0"
+    "@angular/common": ">=21.0.7 <23.0.0",
+    "@angular/core": ">=21.0.7 <23.0.0",
+    "@angular/forms": ">=21.0.7 <23.0.0"
   },
   "dependencies": {
     "country-flag-icons": "^1.6.16",

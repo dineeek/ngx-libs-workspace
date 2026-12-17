@@ -6,6 +6,7 @@ import {
   FormField,
   readonly,
   required,
+  submit,
   ValidationError
 } from '@angular/forms/signals'
 import type { CountryCode } from 'libphonenumber-js/max'
@@ -468,7 +469,7 @@ describe('PhoneFormFieldComponent — schema-driven [formField]', () => {
     expect(host.querySelector('.field--invalid')).not.toBeNull()
   })
 
-  it('clears the form value on reset and keeps the field touched', async () => {
+  it('returns the form field to untouched but dirty on reset', async () => {
     await TestBed.configureTestingModule({
       imports: [RequiredHostComponent]
     }).compileComponents()
@@ -479,11 +480,52 @@ describe('PhoneFormFieldComponent — schema-driven [formField]', () => {
     fixture.detectChanges()
 
     host.querySelector('.field__input')?.dispatchEvent(new Event('blur'))
+    fixture.detectChanges()
     host.querySelector<HTMLButtonElement>('.field__reset')?.click()
     fixture.detectChanges()
 
     expect(value()).toBeNull()
-    expect(field().touched()).toBe(true)
+    expect(field().touched()).toBe(false)
+    expect(field().dirty()).toBe(true)
+  })
+
+  it('has no reset method for Angular 22 to call on a form reset', () => {
+    const fixture = TestBed.createComponent(PhoneFormFieldComponent)
+
+    expect('reset' in fixture.componentInstance).toBe(false)
+  })
+
+  it('keeps the value the form resets the field to', () => {
+    const fixture = TestBed.createComponent(RequiredHostComponent)
+    const { field, value } = fixture.componentInstance
+    value.set('+12015550123')
+    fixture.detectChanges()
+    field().reset('+442079460000')
+    fixture.detectChanges()
+
+    expect(value()).toEqual('+442079460000')
+  })
+
+  it('shows the error when the form is submitted after a reset', async () => {
+    await TestBed.configureTestingModule({
+      imports: [RequiredHostComponent]
+    }).compileComponents()
+    const fixture = TestBed.createComponent(RequiredHostComponent)
+    const host: HTMLElement = fixture.nativeElement
+    const { field, value } = fixture.componentInstance
+    value.set('+12015550123')
+    fixture.detectChanges()
+
+    host.querySelector('.field__input')?.dispatchEvent(new Event('blur'))
+    fixture.detectChanges()
+    host.querySelector<HTMLButtonElement>('.field__reset')?.click()
+    fixture.detectChanges()
+
+    expect(host.querySelector('.field--invalid')).toBeNull()
+
+    await submit(field, async () => undefined)
+    fixture.detectChanges()
+
     expect(host.querySelector('.field--invalid')).not.toBeNull()
   })
 

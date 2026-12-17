@@ -4,6 +4,7 @@ import {
   computed,
   effect,
   ElementRef,
+  inject,
   input,
   model,
   output,
@@ -11,7 +12,11 @@ import {
   untracked,
   viewChild
 } from '@angular/core'
-import type { FormValueControl, ValidationError } from '@angular/forms/signals'
+import {
+  FORM_FIELD,
+  type FormValueControl,
+  type ValidationError
+} from '@angular/forms/signals'
 import {
   AsYouType,
   CountryCode,
@@ -91,6 +96,11 @@ export class PhoneFormFieldComponent implements FormValueControl<
   // skip re-processing its own emission.
   private lastEmittedValue: string | null = null
 
+  private readonly formField = inject(FORM_FIELD, {
+    self: true,
+    optional: true
+  })
+
   constructor() {
     this.selectedCountry.set(this.initialCountry() ?? detectCountry())
 
@@ -135,13 +145,18 @@ export class PhoneFormFieldComponent implements FormValueControl<
     this.touch.emit()
   }
 
-  protected reset(): void {
+  protected onReset(): void {
     this.lastEmittedValue = null
     this.value.set(null)
     this.touched.set(false)
     this.displayValue.set('')
     this.writeDom('')
     this.selectedCountry.set(this.initialCountry() ?? detectCountry())
+
+    // FieldState.reset() also clears dirty, but clearing a value is a user change.
+    const field = this.formField?.state()
+    field?.reset(null)
+    field?.markAsDirty()
   }
 
   private processTyping(raw: string): void {
