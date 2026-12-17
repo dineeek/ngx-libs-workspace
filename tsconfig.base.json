@@ -13,22 +13,20 @@
     "lib": ["es2017", "dom"],
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
-    "baseUrl": ".",
     "paths": {
-      "ngx-pass-code": ["libs/ngx-pass-code/src/index.ts"],
+      "ngx-pass-code": ["./libs/ngx-pass-code/src/index.ts"],
       "ngx-numeric-range-form-field": [
-        "libs/ngx-numeric-range-form-field/src/index.ts"
+        "./libs/ngx-numeric-range-form-field/src/index.ts"
       ],
-      "ngx-phone-form-field": ["libs/ngx-phone-form-field/src/index.ts"],
+      "ngx-phone-form-field": ["./libs/ngx-phone-form-field/src/index.ts"],
       "ngx-time-range-form-field": [
-        "libs/ngx-time-range-form-field/src/index.ts"
+        "./libs/ngx-time-range-form-field/src/index.ts"
       ],
-      "ngx-overflow-tooltip": ["libs/ngx-overflow-tooltip/src/index.ts"]
+      "ngx-overflow-tooltip": ["./libs/ngx-overflow-tooltip/src/index.ts"]
     },
     "strict": false,
     "noUncheckedSideEffectImports": false,
-    "types": ["*"],
-    "esModuleInterop": false
+    "types": ["*"]
   },
   "exclude": ["node_modules", "tmp"]
 }
