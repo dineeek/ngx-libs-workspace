@@ -57,7 +57,7 @@ themable via CSS custom properties, and free of Angular Material, CDK and
 ngx-libs-workspace/
 ├─ apps/
 │  ├─ playground/          # demo app deployed to GitHub Pages
-│  └─ playground-e2e/      # Cypress end-to-end tests
+│  └─ playground-e2e/      # Playwright end-to-end tests
 └─ libs/
    ├─ ngx-pass-code/                    # publishable
    ├─ ngx-numeric-range-form-field/     # publishable
@@ -125,6 +125,16 @@ pnpm ngx-numeric-range-form-field:test:ci
 pnpm ngx-phone-form-field:test:ci
 pnpm ngx-time-range-form-field:test:ci
 pnpm ngx-overflow-tooltip:test:ci
+```
+
+</details>
+
+<details>
+<summary><b>End-to-end</b></summary>
+
+```shell
+pnpm exec playwright install chromium   # once per Playwright version
+pnpm nx e2e playground-e2e              # starts the playground on port 4300
 ```
 
 </details>
@@ -203,8 +213,8 @@ Consumer-facing docs live in each lib's README — see the table at the top.
    [commitlint](https://commitlint.js.org) to enforce this.
 3. Pre-commit runs Prettier on staged files and `nx affected -t lint` on the
    affected projects.
-4. Open a PR; CI (`ci.yml`) runs `lint`, `test`, `build` in parallel via
-   `nx affected` and publishes coverage to Coveralls.
+4. Open a PR; CI (`ci.yml`) runs `lint`, `test`, `build` and `e2e` in parallel
+   via `nx affected` and publishes coverage to Coveralls.
 
 ---
 

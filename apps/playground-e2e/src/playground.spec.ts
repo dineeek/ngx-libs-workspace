@@ -1,0 +1,124 @@
+import { expect, Page, test } from '@playwright/test'
+
+const LIBRARIES = [
+  'ngx-pass-code',
+  'ngx-numeric-range-form-field',
+  'ngx-phone-form-field',
+  'ngx-time-range-form-field',
+  'ngx-overflow-tooltip'
+]
+
+const demoCard = (page: Page, title: string) =>
+  page
+    .locator('.demo-card')
+    .filter({ has: page.getByRole('heading', { name: title, exact: true }) })
+
+test('home page lists every library', async ({ page }) => {
+  await page.goto('/')
+
+  await expect(page.locator('.lib__name')).toHaveText(LIBRARIES)
+})
+
+for (const library of LIBRARIES) {
+  test(`${library} demo opens from the home page`, async ({ page }) => {
+    await page.goto('/')
+    await page.locator('.lib__name', { hasText: library }).click()
+
+    await expect(page).toHaveURL(new RegExp(`/${library}$`))
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      `${library} demo`
+    )
+  })
+}
+
+test('pass code fills box by box and updates the form', async ({ page }) => {
+  await page.goto('/ngx-pass-code')
+  const card = demoCard(page, 'Text code')
+
+  await expect(card.locator('.chips')).toContainText('Untouched')
+
+  await card.getByRole('button', { name: 'Reset', exact: true }).click()
+  await card.locator('ngx-pass-code input').first().click()
+  await page.keyboard.type('hello')
+
+  await expect(card.locator('.chip--value')).toHaveText('value: "HELLO"')
+  await expect(card.getByText('Valid', { exact: true })).toBeVisible()
+  await expect(card.getByText('Touched', { exact: true })).toBeVisible()
+})
+
+test('numeric range validates order, marks touched and resets', async ({
+  page
+}) => {
+  await page.goto('/ngx-numeric-range-form-field')
+  const card = demoCard(page, 'Basic range')
+  const from = card.getByLabel('Pick a range From')
+  const to = card.getByLabel('Pick a range To')
+
+  await expect(card.getByText('Untouched', { exact: true })).toBeVisible()
+
+  await from.fill('60')
+  await to.fill('50')
+  await to.blur()
+
+  await expect(card.getByText('Invalid', { exact: true })).toBeVisible()
+  await expect(card.getByText('Touched', { exact: true })).toBeVisible()
+
+  await to.fill('70')
+
+  await expect(card.getByText('Valid', { exact: true })).toBeVisible()
+
+  await card.getByRole('button', { name: 'Reset range' }).click()
+
+  await expect(card.locator('.chip--value')).toHaveText('value: null')
+  await expect(from).toHaveValue('')
+})
+
+test('time range validates order and marks touched', async ({ page }) => {
+  await page.goto('/ngx-time-range-form-field')
+  const card = demoCard(page, 'Basic range')
+  const start = card.locator('.field__input').first()
+  const end = card.locator('.field__input').last()
+
+  await expect(card.getByText('Untouched', { exact: true })).toBeVisible()
+
+  await start.fill('18:00')
+  await end.fill('08:00')
+  await end.blur()
+
+  await expect(card.getByText('Invalid', { exact: true })).toBeVisible()
+  await expect(card.getByText('Touched', { exact: true })).toBeVisible()
+
+  await end.fill('19:00')
+
+  await expect(card.getByText('Valid', { exact: true })).toBeVisible()
+})
+
+test('phone number is stored as E.164 and marks touched', async ({ page }) => {
+  await page.goto('/ngx-phone-form-field')
+  const card = demoCard(page, 'Basic phone')
+  const phone = card.locator('.field__input')
+
+  await expect(card.getByText('Untouched', { exact: true })).toBeVisible()
+
+  await phone.pressSequentially('2015550123')
+  await phone.blur()
+
+  await expect(card.locator('.chip--value')).toHaveText('value: "+12015550123"')
+  await expect(card.getByText('Valid', { exact: true })).toBeVisible()
+  await expect(card.getByText('Touched', { exact: true })).toBeVisible()
+})
+
+test('overflow tooltip follows live text changes', async ({ page }) => {
+  await page.goto('/ngx-overflow-tooltip')
+  const card = demoCard(page, 'MutationObserver in action')
+  const content = card.getByLabel('Live content')
+  const badge = card.locator('.badge')
+
+  await content.fill('a')
+
+  await expect(badge).toHaveText('fits')
+
+  await content.fill('long text '.repeat(60))
+
+  await expect(badge).toHaveText('truncated')
+})
