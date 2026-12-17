@@ -7,16 +7,11 @@
   "implicitDependencies": ["playground"],
   "targets": {
     "e2e": {
-      "executor": "@nx/cypress:cypress",
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/.playwright/playground-e2e"],
       "options": {
-        "cypressConfig": "apps/playground-e2e/cypress.config.ts",
-        "devServerTarget": "playground:serve:development",
-        "testingType": "e2e"
-      },
-      "configurations": {
-        "production": {
-          "devServerTarget": "playground:serve:production"
-        }
+        "command": "playwright test",
+        "cwd": "apps/playground-e2e"
       }
     },
     "lint": {
