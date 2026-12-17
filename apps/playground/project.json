@@ -70,6 +70,9 @@
         "development": {
           "buildTarget": "playground:build:development"
         }
+      },
+      "readyWhen": {
+        "signal": true
       }
     },
     "extract-i18n": {

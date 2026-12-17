@@ -82,12 +82,6 @@
       "service": {
         "type": "service"
       },
-      "scam": {
-        "type": "component"
-      },
-      "scam-directive": {
-        "type": "directive"
-      },
       "guard": {
         "typeSeparator": "."
       },
@@ -148,5 +142,8 @@
         "targetName": "test"
       }
     }
-  ]
+  ],
+  "affected": {
+    "legacy": true
+  }
 }
