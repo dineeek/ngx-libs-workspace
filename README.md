@@ -79,7 +79,7 @@ pnpm nx serve playground   # → http://localhost:4200
 The playground live-reloads on source changes and consumes all five libraries
 directly from `libs/` — no rebuild needed.
 
-> Requires Node.js `>=20.19` (see [`.nvmrc`](.nvmrc)) and pnpm `>=10` (pinned in
+> Requires Node.js `>=22.12` (see [`.nvmrc`](.nvmrc)) and pnpm `>=10` (pinned in
 > `package.json`).
 
 ---
@@ -96,6 +96,8 @@ re-runs return instantly when nothing changed.
 pnpm nx lint ngx-pass-code
 pnpm nx lint ngx-numeric-range-form-field
 pnpm nx lint ngx-phone-form-field
+pnpm nx lint ngx-time-range-form-field
+pnpm nx lint ngx-overflow-tooltip
 pnpm nx run-many -t lint            # everything
 pnpm nx affected -t lint            # only what changed vs. main
 ```
@@ -109,6 +111,8 @@ pnpm nx affected -t lint            # only what changed vs. main
 pnpm nx test ngx-pass-code
 pnpm nx test ngx-numeric-range-form-field
 pnpm nx test ngx-phone-form-field
+pnpm nx test ngx-time-range-form-field
+pnpm nx test ngx-overflow-tooltip
 pnpm nx run-many -t test            # everything
 pnpm nx affected -t test            # only what changed vs. main
 ```
@@ -119,6 +123,8 @@ Coverage for the publishable libraries:
 pnpm ngx-pass-code:test:ci
 pnpm ngx-numeric-range-form-field:test:ci
 pnpm ngx-phone-form-field:test:ci
+pnpm ngx-time-range-form-field:test:ci
+pnpm ngx-overflow-tooltip:test:ci
 ```
 
 </details>
@@ -130,6 +136,8 @@ pnpm ngx-phone-form-field:test:ci
 pnpm nx build ngx-pass-code                   # → dist/libs/ngx-pass-code
 pnpm nx build ngx-numeric-range-form-field    # → dist/libs/ngx-numeric-range-form-field
 pnpm nx build ngx-phone-form-field            # → dist/libs/ngx-phone-form-field
+pnpm nx build ngx-time-range-form-field       # → dist/libs/ngx-time-range-form-field
+pnpm nx build ngx-overflow-tooltip            # → dist/libs/ngx-overflow-tooltip
 pnpm nx build playground                      # → dist/apps/playground
 pnpm nx run-many -t build                     # everything
 ```
@@ -143,6 +151,8 @@ pnpm nx run-many -t build                     # everything
 pnpm ngx-pass-code:publish:dry-run
 pnpm ngx-numeric-range-form-field:publish:dry-run
 pnpm ngx-phone-form-field:publish:dry-run
+pnpm ngx-time-range-form-field:publish:dry-run
+pnpm ngx-overflow-tooltip:publish:dry-run
 ```
 
 </details>
