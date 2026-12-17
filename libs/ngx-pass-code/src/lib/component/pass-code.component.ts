@@ -188,6 +188,14 @@ export class PassCodeComponent implements FormValueControl<PassCodeValue> {
   }
 
   protected onSlotClick(event: MouseEvent): void {
-    ;(event.target as HTMLInputElement).select()
+    const slot = event.target as HTMLInputElement
+    slot.select()
+
+    // Chromium drops an existing selection right after the click event.
+    setTimeout(() => {
+      if (slot.matches(':focus')) {
+        slot.select()
+      }
+    })
   }
 }
