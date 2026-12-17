@@ -14,14 +14,14 @@ const demoCard = (page: Page, title: string) =>
     .filter({ has: page.getByRole('heading', { name: title, exact: true }) })
 
 test('home page lists every library', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
 
   await expect(page.locator('.lib__name')).toHaveText(LIBRARIES)
 })
 
 for (const library of LIBRARIES) {
   test(`${library} demo opens from the home page`, async ({ page }) => {
-    await page.goto('/')
+    await page.goto('./')
     await page.locator('.lib__name', { hasText: library }).click()
 
     await expect(page).toHaveURL(new RegExp(`/${library}$`))
@@ -31,8 +31,37 @@ for (const library of LIBRARIES) {
   })
 }
 
+test('home page and every demo render without console errors', async ({
+  page
+}) => {
+  const errors: string[] = []
+  const fallbackDocuments = new Set<string>()
+  page.on('pageerror', error => errors.push(error.message))
+  page.on('response', response => {
+    // GitHub Pages answers a deep link with its 404.html fallback and status 404.
+    if (response.status() === 404 && response.request().isNavigationRequest()) {
+      fallbackDocuments.add(response.url())
+    }
+  })
+  page.on('console', message => {
+    if (
+      message.type() === 'error' &&
+      !fallbackDocuments.has(message.location().url)
+    ) {
+      errors.push(message.text())
+    }
+  })
+
+  for (const path of ['./', ...LIBRARIES.map(library => `./${library}`)]) {
+    await page.goto(path)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  }
+
+  expect(errors).toEqual([])
+})
+
 test('pass code fills box by box and updates the form', async ({ page }) => {
-  await page.goto('/ngx-pass-code')
+  await page.goto('./ngx-pass-code')
   const card = demoCard(page, 'Text code')
 
   await expect(card.locator('.chips')).toContainText('Untouched')
@@ -49,7 +78,7 @@ test('pass code fills box by box and updates the form', async ({ page }) => {
 test('typing replaces a prefilled pass code after a click', async ({
   page
 }) => {
-  await page.goto('/ngx-pass-code')
+  await page.goto('./ngx-pass-code')
   const card = demoCard(page, 'Text code')
   const first = card.locator('ngx-pass-code input').first()
 
@@ -69,7 +98,7 @@ test('typing replaces a prefilled pass code after a click', async ({
 test('numeric range validates order, marks touched and resets', async ({
   page
 }) => {
-  await page.goto('/ngx-numeric-range-form-field')
+  await page.goto('./ngx-numeric-range-form-field')
   const card = demoCard(page, 'Basic range')
   const from = card.getByLabel('Pick a range From')
   const to = card.getByLabel('Pick a range To')
@@ -94,7 +123,7 @@ test('numeric range validates order, marks touched and resets', async ({
 })
 
 test('reset returns a required range to untouched', async ({ page }) => {
-  await page.goto('/ngx-numeric-range-form-field')
+  await page.goto('./ngx-numeric-range-form-field')
   const card = demoCard(page, 'Validated range')
   const from = card.locator('.field__input').first()
 
@@ -110,7 +139,7 @@ test('reset returns a required range to untouched', async ({ page }) => {
 })
 
 test('time range validates order and marks touched', async ({ page }) => {
-  await page.goto('/ngx-time-range-form-field')
+  await page.goto('./ngx-time-range-form-field')
   const card = demoCard(page, 'Basic range')
   const start = card.locator('.field__input').first()
   const end = card.locator('.field__input').last()
@@ -130,7 +159,7 @@ test('time range validates order and marks touched', async ({ page }) => {
 })
 
 test('phone number is stored as E.164 and marks touched', async ({ page }) => {
-  await page.goto('/ngx-phone-form-field')
+  await page.goto('./ngx-phone-form-field')
   const card = demoCard(page, 'Basic phone')
   const phone = card.locator('.field__input')
 
@@ -145,7 +174,7 @@ test('phone number is stored as E.164 and marks touched', async ({ page }) => {
 })
 
 test('overflow tooltip follows live text changes', async ({ page }) => {
-  await page.goto('/ngx-overflow-tooltip')
+  await page.goto('./ngx-overflow-tooltip')
   const card = demoCard(page, 'MutationObserver in action')
   const content = card.getByLabel('Live content')
   const badge = card.locator('.badge')

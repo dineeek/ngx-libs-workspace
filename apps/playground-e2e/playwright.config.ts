@@ -4,7 +4,8 @@ import { join } from 'path'
 const workspaceRoot = join(__dirname, '../..')
 const outputRoot = join(workspaceRoot, 'dist/.playwright/playground-e2e')
 const port = 4300
-const baseURL = `http://localhost:${port}`
+const externalBaseURL = process.env['PLAYWRIGHT_BASE_URL']
+const baseURL = externalBaseURL ?? `http://localhost:${port}/`
 const isCI = !!process.env['CI']
 
 export default defineConfig({
@@ -22,11 +23,13 @@ export default defineConfig({
     trace: 'on-first-retry'
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
-  webServer: {
-    command: `pnpm nx serve playground --port=${port}`,
-    cwd: workspaceRoot,
-    url: baseURL,
-    reuseExistingServer: !isCI,
-    timeout: 120_000
-  }
+  webServer: externalBaseURL
+    ? undefined
+    : {
+        command: `pnpm nx serve playground --port=${port}`,
+        cwd: workspaceRoot,
+        url: baseURL,
+        reuseExistingServer: !isCI,
+        timeout: 120_000
+      }
 })
