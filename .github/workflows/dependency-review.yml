@@ -17,7 +17,7 @@ jobs:
           allow-licenses: >-
             MIT, MIT-0, ISC, Apache-2.0, BSD-2-Clause, BSD-3-Clause, 0BSD,
             BlueOak-1.0.0, Unlicense, CC0-1.0, CC-BY-3.0, CC-BY-4.0, Python-2.0,
-            Zlib
+            Zlib, MPL-2.0
           allow-dependencies-licenses: >-
             pkg:npm/nx-cloud, pkg:npm/rollup-plugin-dts, pkg:npm/fs-monkey,
             pkg:npm/jsbn, pkg:npm/json-schema, pkg:npm/json-schema-typed,
