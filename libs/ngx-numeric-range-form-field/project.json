@@ -36,15 +36,6 @@
         "parallel": false,
         "commands": ["nx run ngx-numeric-range-form-field:test --watchAll"]
       }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint",
-      "options": {
-        "lintFilePatterns": [
-          "libs/ngx-numeric-range-form-field/**/*.ts",
-          "libs/ngx-numeric-range-form-field/**/*.html"
-        ]
-      }
     }
   }
 }

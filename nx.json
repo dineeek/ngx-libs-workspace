@@ -124,5 +124,13 @@
   "defaultBase": "main",
   "neverConnectToCloud": true,
   "useDaemonProcess": false,
-  "analytics": false
+  "analytics": false,
+  "plugins": [
+    {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "targetName": "lint"
+      }
+    }
+  ]
 }
