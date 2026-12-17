@@ -10,7 +10,6 @@ themable via CSS custom properties, and free of Angular Material, CDK and
 [![deploy playground](https://github.com/dineeek/ngx-libs-workspace/actions/workflows/deploy-playground.yml/badge.svg)](https://github.com/dineeek/ngx-libs-workspace/actions/workflows/deploy-playground.yml)
 [![CodeQL](https://github.com/dineeek/ngx-libs-workspace/actions/workflows/codeql.yml/badge.svg)](https://github.com/dineeek/ngx-libs-workspace/actions/workflows/codeql.yml)
 [![Coverage Status](https://coveralls.io/repos/github/dineeek/ngx-libs-workspace/badge.svg?branch=main)](https://coveralls.io/github/dineeek/ngx-libs-workspace?branch=main)
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fdineeek%2Fngx-libs-workspace.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2Fdineeek%2Fngx-libs-workspace?ref=badge_shield)
 
 [**Live playground** ↗](https://dineeek.github.io/ngx-libs-workspace) ·
 [Releases](https://github.com/dineeek/ngx-libs-workspace/releases) ·
@@ -221,5 +220,4 @@ Consumer-facing docs live in each lib's README — see the table at the top.
 
 ## License
 
-MIT © Dino Klicek · See the
-[FOSSA report](https://app.fossa.com/projects/git%2Bgithub.com%2Fdineeek%2Fngx-libs-workspace).
+MIT © Dino Klicek · See [LICENCE](./LICENCE).
