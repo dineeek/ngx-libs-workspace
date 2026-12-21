@@ -40,6 +40,13 @@
       "include-v-in-tag": false,
       "changelog-path": "CHANGELOG.md",
       "extra-files": []
+    },
+    "libs/ngx-chips-field": {
+      "package-name": "ngx-chips-field",
+      "tag-separator": "@",
+      "include-v-in-tag": false,
+      "changelog-path": "CHANGELOG.md",
+      "extra-files": []
     }
   }
 }
