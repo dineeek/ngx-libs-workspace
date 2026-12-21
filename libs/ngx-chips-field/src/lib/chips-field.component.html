@@ -1,0 +1,102 @@
+<div
+  class="field"
+  [class.field--invalid]="isInvalid()"
+  [class.field--disabled]="disabled()"
+  [class.field--readonly]="readonly()"
+>
+  @if (label()) {
+    <label class="field__label" [for]="inputId">
+      {{ label() }}
+      @if (required()) {
+        <span class="field__required" aria-hidden="true">*</span>
+      }
+    </label>
+  }
+
+  <div
+    class="field__control"
+    (mousedown)="onControlMousedown($event)"
+    (focusout)="onFocusOut($event)"
+  >
+    <div class="field__content">
+      @if (chips().length) {
+        <ul class="field__chips" role="list">
+          @for (chip of chips(); track $index) {
+            <li
+              class="field__chip"
+              [class.field__chip--duplicate]="chip === duplicate()"
+            >
+              <span class="field__chip-text" [title]="chip">{{ chip }}</span>
+              @if (isEditable()) {
+                <button
+                  #removeButton
+                  type="button"
+                  class="field__remove"
+                  tabindex="-1"
+                  [attr.aria-label]="removeLabel()(chip)"
+                  (click)="onRemove($index)"
+                  (keydown)="onChipKeydown($event, $index)"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="14"
+                    height="14"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </button>
+              }
+            </li>
+          }
+        </ul>
+      }
+
+      <input
+        #textInput
+        class="field__input"
+        type="text"
+        autocomplete="off"
+        enterkeyhint="enter"
+        [id]="inputId"
+        [placeholder]="placeholder()"
+        [attr.aria-invalid]="isInvalid() || null"
+        [attr.aria-required]="required() || null"
+        [readonly]="readonly()"
+        [disabled]="disabled()"
+        (input)="onInput($event)"
+        (compositionend)="onInput($event)"
+        (paste)="onPaste($event)"
+        (keydown)="onInputKeydown($event)"
+      />
+    </div>
+
+    @if (canReset()) {
+      <button
+        type="button"
+        class="field__reset"
+        [attr.aria-label]="resetLabel()"
+        (click)="onReset()"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="16"
+          height="16"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+            fill="currentColor"
+          />
+        </svg>
+      </button>
+    }
+  </div>
+
+  <span class="field__announcement" role="status">{{ announcement() }}</span>
+</div>
