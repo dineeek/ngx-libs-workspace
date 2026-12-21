@@ -5,7 +5,8 @@ const LIBRARIES = [
   'ngx-numeric-range-form-field',
   'ngx-phone-form-field',
   'ngx-time-range-form-field',
-  'ngx-overflow-tooltip'
+  'ngx-overflow-tooltip',
+  'ngx-chips-field'
 ]
 
 const demoCard = (page: Page, title: string) =>
@@ -186,4 +187,90 @@ test('overflow tooltip follows live text changes', async ({ page }) => {
   await content.fill('long text '.repeat(60))
 
   await expect(badge).toHaveText('truncated')
+})
+
+test('chips are added, blocked as duplicates and removed by keyboard', async ({
+  page
+}) => {
+  await page.goto('./ngx-chips-field')
+  const card = demoCard(page, 'Basic tags')
+  const value = card.locator('.chip--value')
+  const input = card.getByLabel('Tags', { exact: true })
+
+  await expect(value).toHaveText('value: [ "angular", "signals" ]')
+
+  await input.click()
+  await page.keyboard.type('forms,')
+  await page.keyboard.type('rxjs')
+  await page.keyboard.press('Enter')
+
+  await expect(value).toHaveText(
+    'value: [ "angular", "signals", "forms", "rxjs" ]'
+  )
+  await expect(input).toHaveValue('')
+
+  await page.keyboard.type('forms,')
+
+  await expect(input).toHaveValue('forms')
+  await expect(card.getByRole('status')).toHaveText(
+    'forms is already in the list'
+  )
+
+  await input.clear()
+  await page.keyboard.press('Backspace')
+  await page.keyboard.press('ArrowLeft')
+  await page.keyboard.press('ArrowLeft')
+  await page.keyboard.press('Delete')
+
+  await expect(value).toHaveText('value: [ "angular", "forms" ]')
+  await expect(card.getByRole('button', { name: 'Remove forms' })).toBeFocused()
+  await expect(card.getByText('Untouched', { exact: true })).toBeVisible()
+})
+
+test('a pasted list becomes chips and the validators react', async ({
+  page
+}) => {
+  await page.goto('./ngx-chips-field')
+  const card = demoCard(page, 'Validated recipients')
+  const input = card.getByLabel('Recipients')
+
+  await input.focus()
+  await input.blur()
+
+  await expect(card.locator('.error-list')).toHaveText(
+    'Minimum number of items: 1'
+  )
+
+  await input.evaluate(element => {
+    const clipboardData = new DataTransfer()
+    clipboardData.setData('text', 'ana@example.com\nivo@example.com, nope')
+    element.dispatchEvent(
+      new ClipboardEvent('paste', {
+        clipboardData,
+        bubbles: true,
+        cancelable: true
+      })
+    )
+  })
+
+  await expect(card.locator('.error-list')).toHaveText('Invalid items: nope')
+
+  await card.getByRole('button', { name: 'Remove nope' }).click()
+
+  await expect(card.getByText('Valid', { exact: true })).toBeVisible()
+})
+
+test('chips work with a reactive form control', async ({ page }) => {
+  await page.goto('./ngx-chips-field')
+  const card = demoCard(page, 'Reactive Forms')
+
+  await card.getByLabel('Skills').pressSequentially('testing,')
+
+  await expect(card.locator('.chip--value')).toHaveText(
+    'value: [ "typescript", "testing" ]'
+  )
+
+  await card.getByRole('button', { name: 'Clear all' }).click()
+
+  await expect(card.locator('.chip--value')).toHaveText('value: []')
 })
