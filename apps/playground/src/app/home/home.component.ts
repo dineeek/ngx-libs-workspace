@@ -76,7 +76,21 @@ export class HomeComponent {
         'Headless directive that flags when text is ellipsized — ResizeObserver + MutationObserver, isTruncated signal. Compose with any tooltip surface.',
       preview: 'assets/preview-overflow-tooltip.png',
       npmUrl: 'https://www.npmjs.com/package/ngx-overflow-tooltip',
-      bullets: ['isTruncated signal', 'auto / single / multi', 'no Material dep']
+      bullets: [
+        'isTruncated signal',
+        'auto / single / multi',
+        'no Material dep'
+      ]
+    },
+    {
+      name: 'ngx-chips-field',
+      npm: 'ngx-chips-field',
+      route: '/ngx-chips-field',
+      tagline:
+        'Chips / tags input — type, press Enter or comma, get a string array. Works with Signal Forms, Reactive Forms and ngModel.',
+      preview: 'assets/preview-chips.png',
+      npmUrl: 'https://www.npmjs.com/package/ngx-chips-field',
+      bullets: ['paste a list', 'chipsUnique', 'Angular 22.3+']
     }
   ]
 

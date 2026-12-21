@@ -6,6 +6,7 @@ import { NumericRangeFormFieldDemoComponent } from './demos/numeric-range-form-f
 import { PhoneFormFieldDemoComponent } from './demos/phone-form-field/phone-form-field.component'
 import { TimeRangeFormFieldDemoComponent } from './demos/time-range-form-field/time-range-form-field.component'
 import { OverflowTooltipDemoComponent } from './demos/overflow-tooltip/overflow-tooltip.component'
+import { ChipsFieldDemoComponent } from './demos/chips-field/chips-field.component'
 
 const routes: Routes = [
   { path: '', component: HomeComponent, pathMatch: 'full' },
@@ -20,6 +21,7 @@ const routes: Routes = [
     component: TimeRangeFormFieldDemoComponent
   },
   { path: 'ngx-overflow-tooltip', component: OverflowTooltipDemoComponent },
+  { path: 'ngx-chips-field', component: ChipsFieldDemoComponent },
   { path: '**', redirectTo: '' }
 ]
 

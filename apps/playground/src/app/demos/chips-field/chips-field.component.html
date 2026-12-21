@@ -1,0 +1,199 @@
+<a class="back-link" routerLink="/">← Back to home</a>
+
+<header class="demo-header">
+  <h1 class="demo-header__title">ngx-chips-field demo</h1>
+  <p class="demo-header__tagline">
+    Chips / tags input for Angular 22.3 and later. Type and press Enter or
+    comma, or paste a list. The value is a plain <code>string[]</code>. Works
+    with Signal Forms, Reactive Forms and <code>ngModel</code>. No Angular
+    Material, no CDK.
+  </p>
+</header>
+
+<section class="demo-grid">
+  <article class="demo-card">
+    <header class="demo-card__head">
+      <h2 class="demo-card__title">Basic tags</h2>
+      <p class="demo-card__sub">
+        Backspace removes the last tag, the arrow keys move between tags and
+        Delete removes the focused one. Duplicates are not added.
+      </p>
+      <ul class="badges">
+        <li class="badge">signal forms</li>
+        <li class="badge">keyboard</li>
+        <li class="badge">no duplicates</li>
+      </ul>
+    </header>
+
+    <div class="demo-card__control">
+      <ngx-chips-field
+        [formField]="basicForm"
+        label="Tags"
+        placeholder="Add a tag"
+      ></ngx-chips-field>
+    </div>
+
+    <ul class="chips">
+      <li
+        class="chip"
+        [class.chip--ok]="basicForm().valid()"
+        [class.chip--err]="!basicForm().valid()"
+      >
+        {{ basicForm().valid() ? 'Valid' : 'Invalid' }}
+      </li>
+      <li
+        class="chip"
+        [class.chip--ok]="basicForm().touched()"
+        [class.chip--muted]="!basicForm().touched()"
+      >
+        {{ basicForm().touched() ? 'Touched' : 'Untouched' }}
+      </li>
+      <li class="chip chip--value">value: {{ basicValue() | json }}</li>
+    </ul>
+
+    <div class="demo-card__actions">
+      <button type="button" (click)="resetBasic()">Reset</button>
+      <button type="button" (click)="basicDisabled.set(!basicDisabled())">
+        {{ basicDisabled() ? 'Enable' : 'Disable' }}
+      </button>
+    </div>
+
+    <ngx-libs-workspace-code-block
+      [code]="basicSnippet"
+      language="typescript"
+    ></ngx-libs-workspace-code-block>
+  </article>
+  <article class="demo-card">
+    <header class="demo-card__head">
+      <h2 class="demo-card__title">Validated recipients</h2>
+      <p class="demo-card__sub">
+        <code>chipsMinCount</code> + <code>chipsMaxCount</code> +
+        <code>chipsPattern</code>: one to five e-mail addresses. Try to paste a
+        list.
+      </p>
+      <ul class="badges">
+        <li class="badge">1..5 items</li>
+        <li class="badge">pattern</li>
+        <li class="badge">paste a list</li>
+      </ul>
+    </header>
+
+    <div class="demo-card__control">
+      <ngx-chips-field
+        [formField]="recipientsForm"
+        label="Recipients"
+        placeholder="Add an e-mail"
+      ></ngx-chips-field>
+    </div>
+
+    <ul class="chips">
+      <li
+        class="chip"
+        [class.chip--ok]="recipientsForm().valid()"
+        [class.chip--err]="!recipientsForm().valid()"
+      >
+        {{ recipientsForm().valid() ? 'Valid' : 'Invalid' }}
+      </li>
+      <li
+        class="chip"
+        [class.chip--ok]="recipientsForm().touched()"
+        [class.chip--muted]="!recipientsForm().touched()"
+      >
+        {{ recipientsForm().touched() ? 'Touched' : 'Untouched' }}
+      </li>
+      <li class="chip chip--value">value: {{ recipients() | json }}</li>
+    </ul>
+
+    <div class="demo-card__actions">
+      <button type="button" (click)="resetRecipients()">Reset</button>
+      <button type="button" (click)="patchRecipients()">Set two valid</button>
+      <button type="button" (click)="patchInvalidRecipients()">
+        Set one invalid
+      </button>
+    </div>
+
+    @if (recipientsForm().touched() && recipientsForm().errors().length) {
+      <ul class="error-list">
+        @for (err of recipientsForm().errors(); track $index) {
+          <li>{{ err.message || err.kind }}</li>
+        }
+      </ul>
+    }
+
+    <ngx-libs-workspace-code-block
+      [code]="recipientsSnippet"
+      language="typescript"
+    ></ngx-libs-workspace-code-block>
+  </article>
+  <article class="demo-card">
+    <header class="demo-card__head">
+      <h2 class="demo-card__title">Reactive Forms</h2>
+      <p class="demo-card__sub">
+        The same component bound with <code>formControl</code>. No
+        <code>ControlValueAccessor</code> needed on Angular 22.
+      </p>
+      <ul class="badges">
+        <li class="badge">formControl</li>
+        <li class="badge">resettable</li>
+      </ul>
+    </header>
+
+    <div class="demo-card__control">
+      <ngx-chips-field
+        [formControl]="skills"
+        label="Skills"
+        placeholder="Add a skill"
+      ></ngx-chips-field>
+    </div>
+
+    <ul class="chips">
+      <li
+        class="chip"
+        [class.chip--ok]="skills.valid"
+        [class.chip--err]="!skills.valid"
+      >
+        {{ skills.valid ? 'Valid' : 'Invalid' }}
+      </li>
+      <li
+        class="chip"
+        [class.chip--ok]="skills.touched"
+        [class.chip--muted]="!skills.touched"
+      >
+        {{ skills.touched ? 'Touched' : 'Untouched' }}
+      </li>
+      <li class="chip chip--value">value: {{ skills.value | json }}</li>
+    </ul>
+
+    <ngx-libs-workspace-code-block
+      [code]="reactiveSnippet"
+      language="typescript"
+    ></ngx-libs-workspace-code-block>
+  </article>
+  <article class="demo-card">
+    <header class="demo-card__head">
+      <h2 class="demo-card__title">Read-only labels</h2>
+      <p class="demo-card__sub">
+        Display only. <code>readonly</code> hides the remove and clear buttons.
+      </p>
+      <ul class="badges">
+        <li class="badge">readonly</li>
+      </ul>
+    </header>
+
+    <div class="demo-card__control">
+      <ngx-chips-field
+        [formField]="readonlyForm"
+        label="Release labels"
+      ></ngx-chips-field>
+    </div>
+
+    <ul class="chips">
+      <li class="chip chip--value">value: {{ readonlyValue() | json }}</li>
+    </ul>
+
+    <ngx-libs-workspace-code-block
+      [code]="readonlySnippet"
+      language="typescript"
+    ></ngx-libs-workspace-code-block>
+  </article>
+</section>
