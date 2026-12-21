@@ -28,6 +28,7 @@ themable via CSS custom properties, and free of Angular Material, CDK and
 | [**ngx-phone-form-field**](./libs/ngx-phone-form-field)<br/><sub>International phone field — country picker with flags + national-number input as a single E.164 string. Powered by `libphonenumber-js/max`.</sub>                                                                                                                         | <img src="./libs/ngx-phone-form-field/screenshots/02-filled.png" width="220" alt="ngx-phone-form-field preview" />                 | [![npm](https://img.shields.io/npm/v/ngx-phone-form-field.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-phone-form-field) [![dl](https://img.shields.io/npm/dw/ngx-phone-form-field.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-phone-form-field)                                 | [try it ↗](https://dineeek.github.io/ngx-libs-workspace/ngx-phone-form-field)         |
 | [**ngx-time-range-form-field**](./libs/ngx-time-range-form-field)<br/><sub>Composite time range — two `<input type="time">` fields, one value. Four composable validators for order, bounds, completeness and span; mixed `HH:mm` / `HH:mm:ss` precision normalised before comparison.</sub>                                               | <img src="./libs/ngx-time-range-form-field/screenshots/02-filled.png" width="220" alt="ngx-time-range-form-field preview" />       | [![npm](https://img.shields.io/npm/v/ngx-time-range-form-field.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-time-range-form-field) [![dl](https://img.shields.io/npm/dw/ngx-time-range-form-field.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-time-range-form-field)             | [try it ↗](https://dineeek.github.io/ngx-libs-workspace/ngx-time-range-form-field)    |
 | [**ngx-overflow-tooltip**](./libs/ngx-overflow-tooltip)<br/><sub>Headless directive — flags whether a host element's text is ellipsized via `ResizeObserver` + `MutationObserver`, exposes an `isTruncated` signal so any tooltip surface (Material, custom popover, plain `title`) only fires when the content is actually clipped.</sub> | <img src="./libs/ngx-overflow-tooltip/screenshots/02-multi-line.png" width="220" alt="ngx-overflow-tooltip preview" />             | [![npm](https://img.shields.io/npm/v/ngx-overflow-tooltip.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-overflow-tooltip) [![dl](https://img.shields.io/npm/dw/ngx-overflow-tooltip.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-overflow-tooltip)                                 | [try it ↗](https://dineeek.github.io/ngx-libs-workspace/ngx-overflow-tooltip)         |
+| [**ngx-chips-field**](./libs/ngx-chips-field)<br/><sub>Chips / tags input — type, press Enter or comma, or paste a list; the value is a `string[]`. Works with Signal Forms, Reactive Forms and `ngModel` on Angular 22.3 and later.</sub>                                                                                                 | <img src="./libs/ngx-chips-field/screenshots/02-filled.png" width="220" alt="ngx-chips-field preview" />                           | [![npm](https://img.shields.io/npm/v/ngx-chips-field.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-chips-field) [![dl](https://img.shields.io/npm/dw/ngx-chips-field.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-chips-field)                                                     | [try it ↗](https://dineeek.github.io/ngx-libs-workspace/ngx-chips-field)              |
 
 ---
 
@@ -45,9 +46,9 @@ themable via CSS custom properties, and free of Angular Material, CDK and
 - OnPush change detection, zoneless-friendly setup.
 - Tree-shakable (`sideEffects: false`), npm-published with provenance.
 
-> The libraries support Angular 21 and 22. On Angular 21,
-> `@angular/forms/signals` is still marked `@experimental`. It is public API
-> from Angular 22.
+> The libraries support Angular 21 and 22, except `ngx-chips-field`, which needs
+> Angular 22.3 or later. On Angular 21, `@angular/forms/signals` is still marked
+> `@experimental`. It is public API from Angular 22.
 
 ---
 
@@ -63,7 +64,8 @@ ngx-libs-workspace/
    ├─ ngx-numeric-range-form-field/     # publishable
    ├─ ngx-phone-form-field/             # publishable
    ├─ ngx-time-range-form-field/        # publishable
-   └─ ngx-overflow-tooltip/             # publishable
+   ├─ ngx-overflow-tooltip/             # publishable
+   └─ ngx-chips-field/                  # publishable
 ```
 
 ---
@@ -98,6 +100,7 @@ pnpm nx lint ngx-numeric-range-form-field
 pnpm nx lint ngx-phone-form-field
 pnpm nx lint ngx-time-range-form-field
 pnpm nx lint ngx-overflow-tooltip
+pnpm nx lint ngx-chips-field
 pnpm nx run-many -t lint            # everything
 pnpm nx affected -t lint            # only what changed vs. main
 ```
@@ -113,6 +116,7 @@ pnpm nx test ngx-numeric-range-form-field
 pnpm nx test ngx-phone-form-field
 pnpm nx test ngx-time-range-form-field
 pnpm nx test ngx-overflow-tooltip
+pnpm nx test ngx-chips-field
 pnpm nx run-many -t test            # everything
 pnpm nx affected -t test            # only what changed vs. main
 ```
@@ -125,6 +129,7 @@ pnpm ngx-numeric-range-form-field:test:ci
 pnpm ngx-phone-form-field:test:ci
 pnpm ngx-time-range-form-field:test:ci
 pnpm ngx-overflow-tooltip:test:ci
+pnpm ngx-chips-field:test:ci
 ```
 
 </details>
@@ -148,6 +153,7 @@ pnpm nx build ngx-numeric-range-form-field    # → dist/libs/ngx-numeric-range-
 pnpm nx build ngx-phone-form-field            # → dist/libs/ngx-phone-form-field
 pnpm nx build ngx-time-range-form-field       # → dist/libs/ngx-time-range-form-field
 pnpm nx build ngx-overflow-tooltip            # → dist/libs/ngx-overflow-tooltip
+pnpm nx build ngx-chips-field                 # → dist/libs/ngx-chips-field
 pnpm nx build playground                      # → dist/apps/playground
 pnpm nx run-many -t build                     # everything
 ```
@@ -163,6 +169,7 @@ pnpm ngx-numeric-range-form-field:publish:dry-run
 pnpm ngx-phone-form-field:publish:dry-run
 pnpm ngx-time-range-form-field:publish:dry-run
 pnpm ngx-overflow-tooltip:publish:dry-run
+pnpm ngx-chips-field:publish:dry-run
 ```
 
 </details>
@@ -197,10 +204,12 @@ Publishing is fully automated for every library in this workspace:
    - [`publish-ngx-phone-form-field.yml`](./.github/workflows/publish-ngx-phone-form-field.yml)
    - [`publish-ngx-time-range-form-field.yml`](./.github/workflows/publish-ngx-time-range-form-field.yml)
    - [`publish-ngx-overflow-tooltip.yml`](./.github/workflows/publish-ngx-overflow-tooltip.yml)
+   - [`publish-ngx-chips-field.yml`](./.github/workflows/publish-ngx-chips-field.yml)
 
    Each runs `nx build <lib> --configuration=production` and
-   `npm publish --provenance --access public` using the `NPM_TOKEN` repo secret
-   (OIDC-backed provenance).
+   `npm publish --provenance --access public` through npm
+   [trusted publishing](https://docs.npmjs.com/trusted-publishers). The first
+   version of a new package is published by hand.
 
 Consumer-facing docs live in each lib's README — see the table at the top.
 

@@ -31,6 +31,8 @@
     "ngx-time-range-form-field:publish:dry-run": "pnpm nx build ngx-time-range-form-field --configuration=production && npm publish dist/libs/ngx-time-range-form-field --dry-run --access public",
     "ngx-overflow-tooltip:test:ci": "pnpm jest ngx-overflow-tooltip --coverage",
     "ngx-overflow-tooltip:publish:dry-run": "pnpm nx build ngx-overflow-tooltip --configuration=production && npm publish dist/libs/ngx-overflow-tooltip --dry-run --access public",
+    "ngx-chips-field:test:ci": "pnpm jest ngx-chips-field --coverage",
+    "ngx-chips-field:publish:dry-run": "pnpm nx build ngx-chips-field --configuration=production && npm publish dist/libs/ngx-chips-field --dry-run --access public",
     "playground:build:prod": "nx build playground --prod --base-href ."
   },
   "private": true,
