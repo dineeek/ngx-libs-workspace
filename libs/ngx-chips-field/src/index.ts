@@ -1,0 +1,5 @@
+export { ChipsFieldComponent } from './lib/chips-field.component'
+export { chipsMinCount, chipsMaxCount } from './lib/validators/chips-count'
+export { chipsPattern } from './lib/validators/chips-pattern'
+export { chipsUnique } from './lib/validators/chips-unique'
+export { ChipsErrorKind } from './lib/error-kinds'

@@ -1,0 +1,205 @@
+:host {
+  --_font-size: var(--ngx-cf-font-size, 0.95rem);
+  --_label-font-size: var(--ngx-cf-label-font-size, 0.8rem);
+  --_label-color: var(--ngx-cf-label-color, rgba(0, 0, 0, 0.6));
+  --_text-color: var(--ngx-cf-text-color, rgba(0, 0, 0, 0.87));
+  --_placeholder-color: var(--ngx-cf-placeholder-color, rgba(0, 0, 0, 0.4));
+  --_border-color: var(--ngx-cf-border-color, rgba(0, 0, 0, 0.23));
+  --_border-hover-color: var(--ngx-cf-border-hover-color, rgba(0, 0, 0, 0.52));
+  --_focus-color: var(--ngx-cf-focus-color, #1976d2);
+  --_error-color: var(--ngx-cf-error-color, #b3261e);
+  --_background: var(--ngx-cf-background, transparent);
+  --_disabled-color: var(--ngx-cf-disabled-color, rgba(0, 0, 0, 0.38));
+  --_radius: var(--ngx-cf-radius, 6px);
+  --_padding-y: var(--ngx-cf-padding-y, 10px);
+  --_padding-x: var(--ngx-cf-padding-x, 12px);
+  --_gap: var(--ngx-cf-gap, 6px);
+  --_chip-background: var(--ngx-cf-chip-background, rgba(0, 0, 0, 0.08));
+  --_chip-text-color: var(--ngx-cf-chip-text-color, var(--_text-color));
+  --_chip-radius: var(--ngx-cf-chip-radius, 999px);
+
+  display: block;
+  width: 100%;
+  font-family: var(--ngx-cf-font-family, inherit);
+  font-size: var(--_font-size);
+  color: var(--_text-color);
+}
+
+.field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field__label {
+  font-size: var(--_label-font-size);
+  color: var(--_label-color);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.field__required {
+  margin-inline-start: 2px;
+  color: var(--_error-color);
+}
+
+.field__control {
+  display: flex;
+  align-items: center;
+  gap: var(--_gap);
+  padding: var(--_padding-y) var(--_padding-x);
+  background: var(--_background);
+  border: 1px solid var(--_border-color);
+  border-radius: var(--_radius);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.field__control:hover {
+  border-color: var(--_border-hover-color);
+}
+
+.field__control:focus-within {
+  border-color: var(--_focus-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--_focus-color) 20%, transparent);
+}
+
+.field--invalid .field__control {
+  border-color: var(--_error-color);
+}
+
+.field--invalid .field__control:focus-within {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--_error-color) 20%, transparent);
+}
+
+.field--disabled .field__control {
+  color: var(--_disabled-color);
+  background: rgba(0, 0, 0, 0.02);
+  cursor: not-allowed;
+}
+
+.field__content {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  gap: var(--_gap);
+  min-width: 0;
+}
+
+.field__chips {
+  display: contents;
+  list-style: none;
+}
+
+.field__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  min-height: 24px;
+  padding-inline: 10px 4px;
+  box-sizing: border-box;
+  background: var(--_chip-background);
+  border-radius: var(--_chip-radius);
+  color: var(--_chip-text-color);
+}
+
+.field__chip:not(:has(.field__remove)) {
+  padding-inline: 10px;
+}
+
+.field__chip:has(.field__remove:focus) {
+  outline: 2px solid var(--_focus-color);
+}
+
+.field__chip--duplicate {
+  outline: 2px solid var(--_error-color);
+}
+
+.field__chip-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.field--disabled .field__chip {
+  color: inherit;
+}
+
+.field__input {
+  flex: 1 1 80px;
+  min-width: 80px;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+  text-align: start;
+}
+
+.field__input::placeholder {
+  color: var(--_placeholder-color);
+}
+
+.field__input:read-only {
+  color: var(--_disabled-color);
+  cursor: default;
+}
+
+.field__reset,
+.field__remove {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--_label-color);
+  cursor: pointer;
+  transition:
+    background 0.1s ease,
+    color 0.1s ease;
+}
+
+.field__reset:hover,
+.field__remove:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--_text-color);
+}
+
+.field__reset:focus-visible {
+  outline: 2px solid var(--_focus-color);
+  outline-offset: 1px;
+}
+
+.field__remove {
+  width: 18px;
+  height: 18px;
+  color: inherit;
+}
+
+.field__remove:focus {
+  outline: none;
+}
+
+.field__reset svg,
+.field__remove svg {
+  display: block;
+}
+
+.field__announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

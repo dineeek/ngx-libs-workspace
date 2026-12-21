@@ -1,0 +1,49 @@
+{
+  "name": "ngx-chips-field",
+  "version": "1.0.0",
+  "sideEffects": false,
+  "peerDependencies": {
+    "@angular/common": ">=22.3.0 <23.0.0",
+    "@angular/core": ">=22.3.0 <23.0.0",
+    "@angular/forms": ">=22.3.0 <23.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "author": {
+    "name": "Dino Klicek",
+    "email": "dineeek@gmail.com"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dineeek/ngx-libs-workspace",
+    "directory": "libs/ngx-chips-field"
+  },
+  "description": "Angular chips / tags input for Signal Forms, Reactive Forms and ngModel. String array value, no Material, no CDK, themed with CSS custom properties.",
+  "keywords": [
+    "ng",
+    "angular",
+    "chips",
+    "chips input",
+    "tags",
+    "tags input",
+    "tag input",
+    "form",
+    "field",
+    "form field",
+    "signal forms",
+    "reactive forms",
+    "form value control",
+    "custom control",
+    "library",
+    "ngx"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/dineeek/ngx-libs-workspace/blob/main/libs/ngx-chips-field/README.md",
+  "bugs": {
+    "url": "https://github.com/dineeek/ngx-libs-workspace/issues"
+  }
+}
