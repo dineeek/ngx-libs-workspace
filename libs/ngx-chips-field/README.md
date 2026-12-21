@@ -176,7 +176,7 @@ import { chipsMaxCount, chipsMinCount, chipsPattern } from 'ngx-chips-field'
 recipientsForm = form(this.recipients, p => {
   chipsMinCount(p, 1)
   chipsMaxCount(p, 5)
-  chipsPattern(p, /^[^\s@]+@[^\s@]+\.[^\s@]+$/)
+  chipsPattern(p, /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/)
 })
 ```
 

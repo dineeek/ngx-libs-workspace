@@ -8,7 +8,7 @@ import {
   chipsUnique
 } from 'ngx-chips-field'
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/
 
 @Component({
   selector: 'ngx-libs-workspace-chips-field-demo',
@@ -57,7 +57,7 @@ readonly field = form(this.value)
 readonly field = form(this.value, p => {
   chipsMinCount(p, 1)
   chipsMaxCount(p, 5)
-  chipsPattern(p, /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/)
+  chipsPattern(p, /^[^\\s@]+@[^\\s@.]+(\\.[^\\s@.]+)+$/)
 })
 
 /*
