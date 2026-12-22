@@ -33,6 +33,8 @@
     "ngx-overflow-tooltip:publish:dry-run": "pnpm nx build ngx-overflow-tooltip --configuration=production && npm publish dist/libs/ngx-overflow-tooltip --dry-run --access public",
     "ngx-chips-field:test:ci": "pnpm jest ngx-chips-field --coverage",
     "ngx-chips-field:publish:dry-run": "pnpm nx build ngx-chips-field --configuration=production && npm publish dist/libs/ngx-chips-field --dry-run --access public",
+    "ngx-session-timeout:test:ci": "pnpm jest ngx-session-timeout --coverage",
+    "ngx-session-timeout:publish:dry-run": "pnpm nx build ngx-session-timeout --configuration=production && npm publish dist/libs/ngx-session-timeout --dry-run --access public",
     "playground:build:prod": "nx build playground --prod --base-href ."
   },
   "private": true,
