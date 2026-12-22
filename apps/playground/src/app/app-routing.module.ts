@@ -7,6 +7,7 @@ import { PhoneFormFieldDemoComponent } from './demos/phone-form-field/phone-form
 import { TimeRangeFormFieldDemoComponent } from './demos/time-range-form-field/time-range-form-field.component'
 import { OverflowTooltipDemoComponent } from './demos/overflow-tooltip/overflow-tooltip.component'
 import { ChipsFieldDemoComponent } from './demos/chips-field/chips-field.component'
+import { SessionTimeoutDemoComponent } from './demos/session-timeout/session-timeout.component'
 
 const routes: Routes = [
   { path: '', component: HomeComponent, pathMatch: 'full' },
@@ -22,6 +23,7 @@ const routes: Routes = [
   },
   { path: 'ngx-overflow-tooltip', component: OverflowTooltipDemoComponent },
   { path: 'ngx-chips-field', component: ChipsFieldDemoComponent },
+  { path: 'ngx-session-timeout', component: SessionTimeoutDemoComponent },
   { path: '**', redirectTo: '' }
 ]
 

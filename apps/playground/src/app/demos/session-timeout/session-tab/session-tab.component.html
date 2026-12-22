@@ -1,0 +1,57 @@
+<main class="tab">
+  @if (isSignedIn()) {
+    <header class="account">
+      <span class="account__avatar" aria-hidden="true">A</span>
+      <h1 class="account__name">Signed in as Ana</h1>
+      <button type="button" (click)="session.endSession()">Sign out</button>
+    </header>
+
+    <section class="time">
+      <p class="time__value">
+        {{ session.remaining() }}<span class="time__unit"> s</span>
+      </p>
+      <div class="time__track">
+        <div
+          class="time__fill"
+          [class.time__fill--warning]="isWarning()"
+          [style.width.%]="percent()"
+        ></div>
+      </div>
+      <p class="time__hint">
+        @if (isButtonOnly()) {
+          Until the sign-out. In the warning only the button counts.
+        } @else {
+          Until the sign-out. Activity in any tab fills it up again.
+        }
+      </p>
+    </section>
+
+    <p class="calls">Keepalive calls from this tab: {{ keepaliveCalls() }}</p>
+  } @else {
+    <section class="signed-out">
+      <h1 class="signed-out__message">{{ message() }}</h1>
+      <button type="button" class="primary" (click)="signIn()">Sign in</button>
+    </section>
+  }
+</main>
+
+<dialog
+  #dialog
+  class="warning"
+  aria-labelledby="warning-title"
+  aria-describedby="warning-text"
+  (cancel)="session.extend()"
+>
+  <h2 id="warning-title" class="warning__title">Are you still there?</h2>
+  <p id="warning-text">
+    <span class="warning__text">You will be signed out in</span>
+    <span class="warning__time" role="timer">{{ session.remaining() }}</span>
+    <span class="warning__text">seconds</span>
+  </p>
+  <div class="warning__actions">
+    <button type="button" (click)="session.endSession()">Sign out</button>
+    <button type="button" class="primary" autofocus (click)="session.extend()">
+      Stay signed in
+    </button>
+  </div>
+</dialog>

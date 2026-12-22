@@ -91,6 +91,16 @@ export class HomeComponent {
       preview: 'assets/preview-chips.png',
       npmUrl: 'https://www.npmjs.com/package/ngx-chips-field',
       bullets: ['paste a list', 'chipsUnique', 'Angular 22.3+']
+    },
+    {
+      name: 'ngx-session-timeout',
+      npm: 'ngx-session-timeout',
+      route: '/ngx-session-timeout',
+      tagline:
+        'Idle detection and session timeout with signals. Warning countdown, sign-out in all tabs, keepalive, correct after reload and sleep.',
+      preview: 'assets/preview-session-timeout.png',
+      npmUrl: 'https://www.npmjs.com/package/ngx-session-timeout',
+      bullets: ['all tabs in sync', 'keepalive', 'no zone.js needed']
     }
   ]
 
