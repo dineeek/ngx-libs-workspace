@@ -1,4 +1,4 @@
-import { expect, Page, test } from '@playwright/test'
+import { expect, Locator, Page, test } from '@playwright/test'
 
 const LIBRARIES = [
   'ngx-pass-code',
@@ -6,7 +6,8 @@ const LIBRARIES = [
   'ngx-phone-form-field',
   'ngx-time-range-form-field',
   'ngx-overflow-tooltip',
-  'ngx-chips-field'
+  'ngx-chips-field',
+  'ngx-session-timeout'
 ]
 
 const demoCard = (page: Page, title: string) =>
@@ -273,4 +274,195 @@ test('chips work with a reactive form control', async ({ page }) => {
   await card.getByRole('button', { name: 'Clear all' }).click()
 
   await expect(card.locator('.chip--value')).toHaveText('value: []')
+})
+
+const sessionTabs = (page: Page) =>
+  ['Tab 1', 'Tab 2'].map(title => {
+    const tab = page.getByTitle(title).contentFrame()
+
+    return {
+      tab,
+      account: tab.getByText('Signed in as Ana'),
+      warning: tab.getByRole('dialog', { name: 'Are you still there?' }),
+      signIn: tab.getByRole('button', { name: 'Sign in' }),
+      signOut: tab.locator('header').getByRole('button', { name: 'Sign out' })
+    }
+  })
+
+// A tab hears about another one after the clock has stopped, so time has to go on while waiting.
+const expectSoon = (
+  page: Page,
+  locator: Locator,
+  state: 'visible' | 'hidden'
+) =>
+  expect(async () => {
+    await page.clock.runFor(20)
+    expect(await locator.isVisible()).toBe(state === 'visible')
+  }).toPass({ intervals: [20], timeout: 5_000 })
+
+const openSessionTabs = async (page: Page) => {
+  await page.clock.install({ time: '2026-01-01T12:00:00' })
+  await page.goto('./ngx-session-timeout')
+  const [first, second] = sessionTabs(page)
+
+  await expect(first.signIn).toBeVisible()
+  await expect(second.signIn).toBeVisible()
+
+  await page.clock.pauseAt('2026-01-01T12:10:00')
+  await first.signIn.click()
+
+  await expectSoon(page, first.account, 'visible')
+  await expectSoon(page, second.account, 'visible')
+
+  return [first, second]
+}
+
+test('session tabs warn, continue and end together', async ({ page }) => {
+  const [first, second] = await openSessionTabs(page)
+  await page.clock.runFor(9_000)
+
+  await expect(first.warning).toBeHidden()
+
+  await page.clock.runFor(1_500)
+
+  await expect(first.warning.getByRole('timer')).toHaveText('20')
+  await expect(second.warning.getByRole('timer')).toHaveText('20')
+
+  await first.tab.locator('body').hover({ position: { x: 20, y: 20 } })
+  await first.tab.locator('body').hover({ position: { x: 40, y: 30 } })
+
+  await expectSoon(page, first.warning, 'hidden')
+  await expectSoon(page, second.warning, 'hidden')
+
+  await page.clock.runFor(31_000)
+
+  await expect(
+    first.tab.getByText('Signed out after 30 seconds without activity.')
+  ).toBeVisible()
+  await expect(second.signIn).toBeVisible()
+  await expect(second.warning).toBeHidden()
+})
+
+test('a sign-out in one session tab ends the other', async ({ page }) => {
+  const [first, second] = await openSessionTabs(page)
+  await second.signOut.click()
+
+  await expectSoon(page, first.signIn, 'visible')
+  await expect(
+    first.tab.getByText('Signed out in one tab, so signed out in all of them.')
+  ).toBeVisible()
+})
+
+test('only the button closes the warning when activity may not', async ({
+  page
+}) => {
+  const [first, second] = await openSessionTabs(page)
+  await page.getByLabel('Only the button closes the warning').check()
+  await page.clock.runFor(15_000)
+  await first.tab.locator('body').hover({ position: { x: 20, y: 20 } })
+  await first.tab.locator('body').hover({ position: { x: 40, y: 30 } })
+  await page.clock.runFor(1_000)
+
+  await expect(first.warning).toBeVisible()
+
+  await first.warning.getByRole('button', { name: 'Stay signed in' }).click()
+
+  await expectSoon(page, first.warning, 'hidden')
+  await expectSoon(page, second.warning, 'hidden')
+  await expect(second.account).toBeVisible()
+})
+
+test('a key press on the button calls keepalive once', async ({ page }) => {
+  const [first] = await openSessionTabs(page)
+  const calls = first.tab.getByText('Keepalive calls from this tab')
+  await page.clock.runFor(12_000)
+
+  await expect(first.warning).toBeVisible()
+
+  const before = Number((await calls.textContent())?.match(/\d+/)?.[0])
+  await first.warning
+    .getByRole('button', { name: 'Stay signed in' })
+    .press('Enter')
+
+  await expectSoon(page, first.warning, 'hidden')
+
+  await page.clock.runFor(2_000)
+
+  await expect(calls).toHaveText(`Keepalive calls from this tab: ${before + 1}`)
+})
+
+test('a session does not survive sleep, and a reload does not renew it', async ({
+  page
+}) => {
+  const [first] = await openSessionTabs(page)
+  await page.clock.fastForward('01:00:00')
+  await first.tab.locator('body').hover({ position: { x: 20, y: 20 } })
+  await page.clock.runFor(100)
+
+  await expect(first.signIn).toBeVisible()
+
+  await first.signIn.click()
+  await page.clock.runFor(12_000)
+  await page.reload()
+  await page.clock.runFor(1_000)
+
+  await expect(first.warning).toBeVisible()
+
+  await page.goto('about:blank')
+  await page.clock.fastForward('01:00')
+  await page.goto('./ngx-session-timeout')
+  await page.clock.runFor(1_000)
+
+  await expect(first.signIn).toBeVisible()
+})
+
+test('separate browser tabs share one session and one keepalive', async ({
+  context
+}) => {
+  const tabs = [await context.newPage(), await context.newPage()]
+
+  for (const tab of tabs) {
+    await tab.goto('./?session-tab')
+  }
+
+  const [first, second] = tabs
+  await first.getByRole('button', { name: 'Sign in' }).click()
+
+  await expect(second.getByText('Signed in as Ana')).toBeVisible()
+
+  await second.waitForTimeout(6_000)
+  const counts = await Promise.all(
+    tabs.map(tab => tab.getByText('Keepalive calls').textContent())
+  )
+
+  expect(counts.map(text => Number(text?.match(/\d+/)?.[0])).sort()).toEqual([
+    0, 1
+  ])
+
+  await second.getByRole('button', { name: 'Sign out' }).click()
+
+  await expect(first.getByRole('button', { name: 'Sign in' })).toBeVisible()
+})
+
+test('the warning in a session tab does not interrupt typing elsewhere', async ({
+  page
+}) => {
+  const [first] = await openSessionTabs(page)
+  const draft = page.getByLabel('Draft')
+  await draft.pressSequentially('hel')
+  await page.clock.runFor(1_000)
+
+  await expect(page.getByText('Not saved yet')).toBeVisible()
+
+  await page.clock.runFor(1_600)
+
+  await expect(page.getByText('Draft saved')).toBeVisible()
+
+  await page.clock.runFor(9_000)
+
+  await expect(first.warning).toBeVisible()
+
+  await page.keyboard.type('lo')
+
+  await expect(draft).toHaveValue('hello')
 })

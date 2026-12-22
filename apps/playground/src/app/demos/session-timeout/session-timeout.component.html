@@ -1,0 +1,123 @@
+<a class="back-link" routerLink="/">← Back to home</a>
+
+<header class="demo-header">
+  <h1 class="demo-header__title">ngx-session-timeout demo</h1>
+  <p class="demo-header__tagline">
+    Idle detection and session timeout with signals. Below are two separate
+    pages of one app, as if they were open in two tabs. The times are short: a
+    warning after 10 seconds without activity, the sign-out 20 seconds later.
+  </p>
+</header>
+
+<section class="demo-card tabs" aria-labelledby="tabs-title">
+  <header class="demo-card__head">
+    <h2 id="tabs-title" class="demo-card__title">Two tabs, one session</h2>
+    <p class="demo-card__sub">
+      Sign in on one side. Move the mouse over one tab and both start again.
+      Sign out in one and both are signed out. Reload the page and the countdown
+      goes on where it was.
+    </p>
+  </header>
+
+  <div class="tabs__windows">
+    <figure class="window">
+      <figcaption class="window__bar">Tab 1</figcaption>
+      <iframe class="window__page" title="Tab 1" src="./?session-tab"></iframe>
+    </figure>
+    <figure class="window">
+      <figcaption class="window__bar">Tab 2</figcaption>
+      <iframe class="window__page" title="Tab 2" src="./?session-tab"></iframe>
+    </figure>
+  </div>
+
+  <div class="tabs__options">
+    <label class="option">
+      <input
+        type="checkbox"
+        [checked]="isButtonOnly()"
+        (change)="setButtonOnly($event)"
+      />
+      Only the button closes the warning
+      <code>resumeOnActivity: false</code>
+    </label>
+    <a class="tabs__link" href="./?session-tab" target="_blank"
+      >Open a third tab ↗</a
+    >
+  </div>
+</section>
+
+<section class="demo-grid">
+  <article class="demo-card">
+    <header class="demo-card__head">
+      <h2 class="demo-card__title">Setup</h2>
+      <p class="demo-card__sub">
+        All times are in seconds. <code>run</code> and <code>onEnd</code> may
+        use <code>inject()</code>. With several tabs open, one of them calls
+        keepalive.
+      </p>
+    </header>
+
+    <ngx-libs-workspace-code-block
+      [code]="setupSnippet"
+    ></ngx-libs-workspace-code-block>
+  </article>
+
+  <article class="demo-card">
+    <header class="demo-card__head">
+      <h2 class="demo-card__title">Your own dialog</h2>
+      <p class="demo-card__sub">
+        The library has no styles and no dialog. Read the signals and show what
+        fits your app.
+      </p>
+    </header>
+
+    <ngx-libs-workspace-code-block
+      [code]="dialogSnippet"
+      language="markup"
+    ></ngx-libs-workspace-code-block>
+    <ngx-libs-workspace-code-block
+      [code]="lifeSnippet"
+    ></ngx-libs-workspace-code-block>
+  </article>
+
+  <article class="demo-card">
+    <header class="demo-card__head">
+      <h2 class="demo-card__title">Idle detection only</h2>
+      <p class="demo-card__sub">
+        With <code>warning: false</code> nothing ends, the state only tells that
+        the user has paused. This second timer saves a draft after 2 seconds.
+      </p>
+    </header>
+
+    <textarea
+      class="draft"
+      rows="3"
+      aria-label="Draft"
+      placeholder="Type something, then stop"
+      [value]="text()"
+      (input)="setText($event)"
+    ></textarea>
+
+    <p class="draft__state" role="status">
+      {{ draftState() }}
+    </p>
+
+    <ngx-libs-workspace-code-block
+      [code]="pauseSnippet"
+    ></ngx-libs-workspace-code-block>
+  </article>
+
+  <article class="demo-card">
+    <header class="demo-card__head">
+      <h2 class="demo-card__title">Made to fit</h2>
+      <p class="demo-card__sub">
+        Every setting is optional except <code>idle</code>, and
+        <code>configure()</code> changes a running session at once.
+      </p>
+    </header>
+
+    <ngx-libs-workspace-code-block
+      [code]="settingsSnippet"
+    ></ngx-libs-workspace-code-block>
+  </article>
+</section>
