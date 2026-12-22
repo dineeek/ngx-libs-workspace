@@ -98,5 +98,9 @@
     }
   </div>
 
-  <span class="field__announcement" role="status">{{ announcement() }}</span>
+  <span class="field__announcement" role="status">
+    @for (announcement of announcements(); track announcement) {
+      <span>{{ announcement.text }}</span>
+    }
+  </span>
 </div>

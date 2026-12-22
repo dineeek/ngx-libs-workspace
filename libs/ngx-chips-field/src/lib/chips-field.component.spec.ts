@@ -298,6 +298,17 @@ describe('ChipsFieldComponent', () => {
       expect(query(fixture, '.field__chip--duplicate')).toBeNull()
     })
 
+    it('announces the same duplicate again', () => {
+      type(fixture, 'a,')
+      const announced = query(fixture, '[role="status"]')?.firstElementChild
+      press(fixture, 'Enter')
+
+      expect(announcementOf(fixture)).toBe('a is already in the list')
+      expect(query(fixture, '[role="status"]')?.firstElementChild).not.toBe(
+        announced
+      )
+    })
+
     it('does not write the value when nothing is added', () => {
       const value = host.value()
 
@@ -332,6 +343,18 @@ describe('ChipsFieldComponent', () => {
 
       expect(host.value()).toEqual(['a', 'b'])
       expect(announcementOf(fixture)).toBe('Removed c')
+    })
+
+    it('announces a second removal of the same text', () => {
+      setValue(['a', 'a'])
+      press(fixture, 'Backspace')
+      const announced = query(fixture, '[role="status"]')?.firstElementChild
+      press(fixture, 'Backspace')
+
+      expect(announcementOf(fixture)).toBe('Removed a')
+      expect(query(fixture, '[role="status"]')?.firstElementChild).not.toBe(
+        announced
+      )
     })
 
     it('keeps the chips while Backspace edits text or repeats', () => {

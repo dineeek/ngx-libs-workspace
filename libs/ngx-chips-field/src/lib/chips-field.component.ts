@@ -70,7 +70,8 @@ export class ChipsFieldComponent implements FormValueControl<string[]> {
     () => this.resettable() && this.isEditable() && this.chips().length > 0
   )
   protected readonly duplicate = signal<string | null>(null)
-  protected readonly announcement = signal('')
+  // Screen readers stay silent when the same text is set again, so every message is a new element.
+  protected readonly announcements = signal<readonly { text: string }[]>([])
 
   private readonly textInput =
     viewChild.required<ElementRef<HTMLInputElement>>('textInput')
@@ -92,12 +93,12 @@ export class ChipsFieldComponent implements FormValueControl<string[]> {
   reset(): void {
     this.textInput().nativeElement.value = ''
     this.duplicate.set(null)
-    this.announcement.set('')
+    this.announcements.set([])
   }
 
   protected onInput(event: Event): void {
     this.duplicate.set(null)
-    this.announcement.set('')
+    this.announcements.set([])
 
     const { value } = event.target as HTMLInputElement
     if (!(event as InputEvent).isComposing && value.includes(SEPARATOR)) {
@@ -236,14 +237,13 @@ export class ChipsFieldComponent implements FormValueControl<string[]> {
 
     this.textInput().nativeElement.value = added.length ? '' : (duplicate ?? '')
     this.duplicate.set(duplicate)
-    this.announcement.set(
-      [
-        added.length && this.addedMessage()(added),
-        duplicate && this.duplicateMessage()(duplicate)
-      ]
-        .filter(Boolean)
-        .join('. ')
-    )
+    const text = [
+      added.length && this.addedMessage()(added),
+      duplicate && this.duplicateMessage()(duplicate)
+    ]
+      .filter(Boolean)
+      .join('. ')
+    this.announcements.set([{ text }])
   }
 
   private remove(index: number): void {
@@ -254,7 +254,7 @@ export class ChipsFieldComponent implements FormValueControl<string[]> {
 
     this.value.set(this.chips().filter((_, i) => i !== index))
     this.duplicate.set(null)
-    this.announcement.set(this.removedMessage()(removed))
+    this.announcements.set([{ text: this.removedMessage()(removed) }])
   }
 
   private focusChip(index: number): void {
