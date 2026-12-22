@@ -1,0 +1,45 @@
+{
+  "name": "ngx-session-timeout",
+  "version": "1.0.0",
+  "sideEffects": false,
+  "peerDependencies": {
+    "@angular/common": ">=21.0.0 <23.0.0",
+    "@angular/core": ">=21.0.0 <23.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "author": {
+    "name": "Dino Klicek",
+    "email": "dineeek@gmail.com"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dineeek/ngx-libs-workspace",
+    "directory": "libs/ngx-session-timeout"
+  },
+  "description": "Angular idle detection and session timeout with signals. Warning countdown, sign-out in all tabs, keepalive, survives reload and sleep, works without zone.js.",
+  "keywords": [
+    "ng",
+    "angular",
+    "idle",
+    "user idle",
+    "inactivity",
+    "session timeout",
+    "auto logout",
+    "keepalive",
+    "ng-idle",
+    "signals",
+    "zoneless",
+    "library",
+    "ngx"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/dineeek/ngx-libs-workspace/blob/main/libs/ngx-session-timeout/README.md",
+  "bugs": {
+    "url": "https://github.com/dineeek/ngx-libs-workspace/issues"
+  }
+}

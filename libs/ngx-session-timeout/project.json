@@ -1,0 +1,32 @@
+{
+  "name": "ngx-session-timeout",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/ngx-session-timeout/src",
+  "prefix": "ngx",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:package",
+      "outputs": ["{workspaceRoot}/dist/libs/ngx-session-timeout"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/ngx-session-timeout/ng-package.json",
+        "tsConfig": "libs/ngx-session-timeout/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/ngx-session-timeout/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test-watch": {
+      "executor": "nx:run-commands",
+      "options": {
+        "parallel": false,
+        "commands": ["nx run ngx-session-timeout:test --watchAll"]
+      }
+    }
+  }
+}
