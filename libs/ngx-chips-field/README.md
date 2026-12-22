@@ -1,6 +1,6 @@
 # ngx-chips-field
 
-A chips / tags input for Angular 22.3 and later. Type text and press Enter or
+A chips / tags input for Angular 22, from 22.3 on. Type text and press Enter or
 comma, or paste a list. The value is a plain `string[]`. It works with Signal
 Forms, Reactive Forms and `ngModel`, and needs neither Angular Material nor the
 CDK.
@@ -97,8 +97,19 @@ export class SkillsDemoComponent {
 
 ### ngModel
 
-```html
-<ngx-chips-field [(ngModel)]="tags" name="tags" label="Tags" />
+```typescript
+import { Component, signal } from '@angular/core'
+import { FormsModule } from '@angular/forms'
+import { ChipsFieldComponent } from 'ngx-chips-field'
+
+@Component({
+  selector: 'app-tags-model-demo',
+  imports: [ChipsFieldComponent, FormsModule],
+  template: `<ngx-chips-field [(ngModel)]="tags" name="tags" label="Tags" />`
+})
+export class TagsModelDemoComponent {
+  readonly tags = signal<string[]>(['angular'])
+}
 ```
 
 ### Without a form
@@ -121,8 +132,8 @@ export class SkillsDemoComponent {
 - Text is trimmed and empty text is ignored.
 - Leaving the field does not add the text that is still in the input.
 - Enter in an empty input submits the surrounding form, like a native input.
-- A duplicate stays in the input and its chip is highlighted. The comparison is
-  case sensitive.
+- A duplicate stays in the input and its chip is highlighted. In a list with new
+  chips the duplicates are left out. The comparison is case sensitive.
 - The arrow keys are mirrored in a right-to-left layout.
 - Resetting a Signal Form also discards text that was not added yet. Reactive
   Forms and `ngModel` leave it in the input.
