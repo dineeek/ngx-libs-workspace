@@ -1,0 +1,32 @@
+{
+  "name": "ngx-time-ago-pipes",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/ngx-time-ago-pipes/src",
+  "prefix": "ngx",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:package",
+      "outputs": ["{workspaceRoot}/dist/libs/ngx-time-ago-pipes"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/ngx-time-ago-pipes/ng-package.json",
+        "tsConfig": "libs/ngx-time-ago-pipes/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/ngx-time-ago-pipes/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test-watch": {
+      "executor": "nx:run-commands",
+      "options": {
+        "parallel": false,
+        "commands": ["nx run ngx-time-ago-pipes:test --watchAll"]
+      }
+    }
+  }
+}
