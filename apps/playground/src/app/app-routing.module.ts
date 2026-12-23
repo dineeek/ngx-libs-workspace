@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core'
 import { RouterModule, Routes } from '@angular/router'
+import { provideTimePipes } from 'ngx-time-ago-pipes'
 import { HomeComponent } from './home/home.component'
 import { PassCodeDemoComponent } from './demos/pass-code/pass-code.component'
 import { NumericRangeFormFieldDemoComponent } from './demos/numeric-range-form-field/numeric-range-form-field.component'
@@ -8,6 +9,8 @@ import { TimeRangeFormFieldDemoComponent } from './demos/time-range-form-field/t
 import { OverflowTooltipDemoComponent } from './demos/overflow-tooltip/overflow-tooltip.component'
 import { ChipsFieldDemoComponent } from './demos/chips-field/chips-field.component'
 import { SessionTimeoutDemoComponent } from './demos/session-timeout/session-timeout.component'
+import { demoLanguage } from './demos/time-ago-pipes/demo-language'
+import { TimeAgoPipesDemoComponent } from './demos/time-ago-pipes/time-ago-pipes.component'
 
 const routes: Routes = [
   { path: '', component: HomeComponent, pathMatch: 'full' },
@@ -24,6 +27,11 @@ const routes: Routes = [
   { path: 'ngx-overflow-tooltip', component: OverflowTooltipDemoComponent },
   { path: 'ngx-chips-field', component: ChipsFieldDemoComponent },
   { path: 'ngx-session-timeout', component: SessionTimeoutDemoComponent },
+  {
+    path: 'ngx-time-ago-pipes',
+    component: TimeAgoPipesDemoComponent,
+    providers: [provideTimePipes({ locale: demoLanguage })]
+  },
   { path: '**', redirectTo: '' }
 ]
 

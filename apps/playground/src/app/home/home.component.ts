@@ -101,6 +101,16 @@ export class HomeComponent {
       preview: 'assets/preview-session-timeout.png',
       npmUrl: 'https://www.npmjs.com/package/ngx-session-timeout',
       bullets: ['all tabs in sync', 'keepalive', 'no zone.js needed']
+    },
+    {
+      name: 'ngx-time-ago-pipes',
+      npm: 'ngx-time-ago-pipes',
+      route: '/ngx-time-ago-pipes',
+      tagline:
+        'Pipes for time ago, countdowns, durations, date ranges and time zones. Live texts in every language of the browser, without a date library.',
+      preview: 'assets/preview-time-ago.png',
+      npmUrl: 'https://www.npmjs.com/package/ngx-time-ago-pipes',
+      bullets: ['one timer', 'Angular 16+', 'replaces ngx-moment']
     }
   ]
 

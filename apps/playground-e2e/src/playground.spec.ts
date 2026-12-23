@@ -7,7 +7,8 @@ const LIBRARIES = [
   'ngx-time-range-form-field',
   'ngx-overflow-tooltip',
   'ngx-chips-field',
-  'ngx-session-timeout'
+  'ngx-session-timeout',
+  'ngx-time-ago-pipes'
 ]
 
 const demoCard = (page: Page, title: string) =>
@@ -465,4 +466,117 @@ test('the warning in a session tab does not interrupt typing elsewhere', async (
   await page.keyboard.type('lo')
 
   await expect(draft).toHaveValue('hello')
+})
+
+test('time pipes update themselves and follow the language', async ({
+  page
+}) => {
+  await page.clock.install({ time: '2027-03-12T12:00:00' })
+  await page.goto('./ngx-time-ago-pipes')
+  await page.clock.pauseAt('2027-03-12T12:01:00')
+  await page.reload()
+
+  const times = page.locator('.feed__time')
+
+  await expect(times).toHaveText([
+    '5 seconds ago',
+    '52 seconds ago',
+    '14 minutes ago',
+    '3 hours ago',
+    '2 days ago'
+  ])
+
+  await page.clock.runFor(8_000)
+
+  await expect(times.nth(0)).toHaveText('13 seconds ago')
+  await expect(times.nth(1)).toHaveText('1 minute ago')
+
+  await page.getByRole('button', { name: 'New entry' }).click()
+  await page.clock.runFor(100)
+
+  await expect(times.nth(0)).toHaveText('now')
+
+  await page.getByRole('button', { name: 'Hrvatski' }).click()
+  await page.clock.runFor(100)
+
+  await expect(times.nth(3)).toHaveText('prije 14 minuta')
+  await expect(page.getByTestId('calendar')).toContainText('jučer')
+  await expect(page.getByTestId('durations')).toContainText('2 sata')
+})
+
+test('time pipes write only the text that changes', async ({ page }) => {
+  await page.goto('./ngx-time-ago-pipes')
+  await expect(page.locator('.feed__time').first()).toHaveText(/seconds ago/)
+  await page.evaluate(() => {
+    const changed = new Set<Node>()
+    new MutationObserver(records =>
+      records.forEach(({ target }) => changed.add(target))
+    ).observe(document.body, {
+      subtree: true,
+      characterData: true,
+      childList: true,
+      attributes: true
+    })
+    Object.assign(window, { changed })
+  })
+  await page.waitForTimeout(2_500)
+
+  // Two entries of the feed count seconds, and so does the countdown to New Year.
+  expect(
+    await page.evaluate(
+      () => (window as unknown as { changed: Set<Node> }).changed.size
+    )
+  ).toBeLessThanOrEqual(3)
+})
+
+test.describe('in New York', () => {
+  test.use({ timezoneId: 'America/New_York' })
+
+  test('time pipes know the time in other cities', async ({ page }) => {
+    await page.clock.setFixedTime('2027-01-15T12:00:00Z')
+    await page.goto('./ngx-time-ago-pipes')
+
+    const rows = demoCard(page, 'Time zones by name').locator('tbody tr')
+
+    await expect(rows).toHaveText([
+      /Zagreb\s*13:00\s*07:00/,
+      /New York\s*07:00\s*07:00/,
+      /Tokyo\s*21:00\s*07:00/
+    ])
+  })
+})
+
+test('a countdown ends with its own text', async ({ page }) => {
+  await page.goto('./ngx-time-ago-pipes')
+  const tea = page.getByTestId('tea')
+
+  await page.getByRole('button', { name: 'Make tea' }).click()
+
+  await expect(tea).toHaveText(/0:0[45]/)
+  await expect(tea).toHaveText('Tea is ready', { timeout: 7_000 })
+})
+
+test('duration and date range follow their inputs', async ({ page }) => {
+  await page.goto('./ngx-time-ago-pipes')
+  const durations = page.getByTestId('durations').getByRole('listitem')
+  const range = page.getByTestId('range')
+
+  await expect(durations).toHaveText([
+    '2 hours, 15 minutes',
+    '2h 15m',
+    '2:15:00'
+  ])
+
+  await page.getByRole('slider').fill('90000')
+
+  await expect(durations).toHaveText(['1 day, 1 hour', '1d 1h', '25:00:00'])
+
+  await page.getByLabel('From').fill('2027-03-12')
+  await page.getByLabel('To').fill('2027-03-15')
+
+  await expect(range).toHaveText(/^Mar 12\s*–\s*15, 2027$/)
+
+  await page.getByLabel('To').fill('2027-04-02')
+
+  await expect(range).toHaveText(/^Mar 12\s*–\s*Apr 2, 2027$/)
 })

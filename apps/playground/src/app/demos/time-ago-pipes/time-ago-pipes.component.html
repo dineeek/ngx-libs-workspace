@@ -1,0 +1,273 @@
+<a class="back-link" routerLink="/">← Back to home</a>
+
+<header class="demo-header">
+  <h1 class="demo-header__title">ngx-time-ago-pipes demo</h1>
+  <p class="demo-header__tagline">
+    Pipes for everything an app says about time. The texts update themselves and
+    come in every language the browser knows. Pick one, the whole page follows.
+  </p>
+</header>
+
+<section class="demo-card feed" aria-labelledby="feed-title">
+  <header class="demo-card__head">
+    <h2 id="feed-title" class="demo-card__title">A live feed</h2>
+    <p class="demo-card__sub">
+      <code>timeAgo</code> with one timer for all entries. Watch the second one
+      turn into a minute.
+    </p>
+  </header>
+
+  <div class="feed__options">
+    <div class="choice" role="group" aria-label="Language">
+      @for (item of languages; track item.code) {
+        <button
+          type="button"
+          class="choice__button"
+          [attr.lang]="item.code"
+          [attr.aria-pressed]="language() === item.code"
+          (click)="language.set(item.code)"
+        >
+          {{ item.name }}
+        </button>
+      }
+    </div>
+    <div class="choice" role="group" aria-label="Style">
+      @for (item of styles; track item) {
+        <button
+          type="button"
+          class="choice__button"
+          [attr.aria-pressed]="style() === item"
+          (click)="style.set(item)"
+        >
+          {{ item }}
+        </button>
+      }
+    </div>
+    <button type="button" class="button" (click)="addNews()">New entry</button>
+  </div>
+
+  <ul class="feed__list">
+    @for (entry of feed(); track entry.id) {
+      <li class="feed__entry">
+        <span>{{ entry.text }}</span>
+        <time
+          class="feed__time"
+          dir="auto"
+          [attr.lang]="language()"
+          [attr.datetime]="entry.date.toISOString()"
+          >{{ entry.date | timeAgo: { style: style() } }}</time
+        >
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="demo-grid">
+  <article class="demo-card">
+    <header class="demo-card__head">
+      <h2 class="demo-card__title">Setup</h2>
+      <p class="demo-card__sub">
+        Import a pipe and use it. Language, time zone and defaults for the whole
+        app are optional.
+      </p>
+    </header>
+
+    <ngx-libs-workspace-code-block
+      [code]="setupSnippet"
+    ></ngx-libs-workspace-code-block>
+    <ngx-libs-workspace-code-block
+      [code]="providerSnippet"
+    ></ngx-libs-workspace-code-block>
+  </article>
+
+  <article class="demo-card">
+    <header class="demo-card__head">
+      <h2 class="demo-card__title">Time zones by name</h2>
+      <p class="demo-card__sub">
+        The same moment in three cities. Angular's <code>date</code> pipe does
+        not know the names and shows the time of your browser.
+      </p>
+    </header>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">City</th>
+          <th scope="col"><code>dateTime</code></th>
+          <th scope="col"><code>date</code> from Angular</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (zone of timeZones; track zone.name) {
+          <tr>
+            <th scope="row">{{ zone.city }}</th>
+            <td class="table__right">
+              {{
+                meeting
+                  | dateTime
+                    : { timeZone: zone.name, timeStyle: 'short', hour12: false }
+              }}
+            </td>
+            <td class="table__old">
+              {{ meeting | date: 'HH:mm' : zone.name }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <ngx-libs-workspace-code-block
+      [code]="zoneSnippet"
+      language="markup"
+    ></ngx-libs-workspace-code-block>
+  </article>
+
+  <article class="demo-card">
+    <header class="demo-card__head">
+      <h2 class="demo-card__title">Countdown</h2>
+      <p class="demo-card__sub">
+        To the next New Year, and to your tea in five seconds.
+      </p>
+    </header>
+
+    <p class="result" data-testid="new-year">
+      <bdi>{{ newYear | countdown: { maxUnits: 4 } }}</bdi>
+    </p>
+    <div class="row">
+      <button type="button" class="button" (click)="makeTea()">Make tea</button>
+      <span class="result" data-testid="tea">
+        {{ teaTime() | countdown: { style: 'digital', ended: 'Tea is ready' } }}
+      </span>
+    </div>
+
+    <ngx-libs-workspace-code-block
+      [code]="countdownSnippet"
+      language="markup"
+    ></ngx-libs-workspace-code-block>
+  </article>
+
+  <article class="demo-card">
+    <header class="demo-card__head">
+      <h2 class="demo-card__title">Duration</h2>
+      <p class="demo-card__sub">
+        From a number with its unit, an object, a
+        <code>Temporal.Duration</code> or an ISO text such as
+        <code>PT2H15M</code>.
+      </p>
+    </header>
+
+    <label class="field">
+      {{ seconds() }} seconds
+      <input
+        type="range"
+        min="0"
+        max="200000"
+        step="45"
+        [value]="seconds()"
+        (input)="seconds.set(+valueOf($event))"
+      />
+    </label>
+    <ul class="results" data-testid="durations">
+      <li>
+        <bdi>{{ seconds() | duration: 'seconds' }}</bdi>
+      </li>
+      <li>
+        <bdi>{{ seconds() | duration: 'seconds' : { style: 'narrow' } }}</bdi>
+      </li>
+      <li>
+        <bdi>{{ seconds() | duration: 'seconds' : { style: 'digital' } }}</bdi>
+      </li>
+    </ul>
+
+    <ngx-libs-workspace-code-block
+      [code]="durationSnippet"
+      language="markup"
+    ></ngx-libs-workspace-code-block>
+  </article>
+
+  <article class="demo-card">
+    <header class="demo-card__head">
+      <h2 class="demo-card__title">Date range</h2>
+      <p class="demo-card__sub">
+        Day, month and year are written once when both dates share them.
+      </p>
+    </header>
+
+    <div class="row">
+      <label class="field">
+        From
+        <input
+          type="date"
+          [value]="start()"
+          (input)="start.set(valueOf($event))"
+        />
+      </label>
+      <label class="field">
+        To
+        <input type="date" [value]="end()" (input)="end.set(valueOf($event))" />
+      </label>
+    </div>
+    <p class="result" data-testid="range">
+      <bdi>{{ start() | dateRange: end() }}</bdi>
+    </p>
+
+    <ngx-libs-workspace-code-block
+      [code]="rangeSnippet"
+      language="markup"
+    ></ngx-libs-workspace-code-block>
+  </article>
+
+  <article class="demo-card">
+    <header class="demo-card__head">
+      <h2 class="demo-card__title">Today and yesterday</h2>
+      <p class="demo-card__sub">
+        Compares calendar days and changes at midnight. Near days say their
+        weekday, others the date.
+      </p>
+    </header>
+
+    <ul class="results" data-testid="calendar">
+      @for (day of days; track day) {
+        <li>
+          <bdi>{{ day | calendarTime }}</bdi>
+        </li>
+      }
+    </ul>
+
+    <ngx-libs-workspace-code-block
+      [code]="calendarSnippet"
+      language="markup"
+    ></ngx-libs-workspace-code-block>
+  </article>
+
+  <article class="demo-card demo-card--wide">
+    <header class="demo-card__head">
+      <h2 class="demo-card__title">Replace ngx-moment</h2>
+      <p class="demo-card__sub">
+        moment objects still work as values, so you can move one template at a
+        time. The README has the full table and what reads differently.
+      </p>
+    </header>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">ngx-moment</th>
+          <th scope="col">ngx-time-ago-pipes</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of replacements; track row.old) {
+          <tr>
+            <td>
+              <code>{{ row.old }}</code>
+            </td>
+            <td>
+              <code>{{ row.new }}</code>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </article>
+</section>
