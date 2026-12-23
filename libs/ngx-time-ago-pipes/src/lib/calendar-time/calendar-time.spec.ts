@@ -111,14 +111,15 @@ describe('calendarTime', () => {
     ).toBe('yesterday 14:05')
   })
 
+  // Korean writes AM or 오전, that depends on the version of the language data.
   it.each([
-    ['de', 'gestern 09:05', 'Mittwoch 09:05'],
-    ['hr', 'jučer 09:05', 'srijeda 09:05'],
-    ['ja', '昨日 9:05', '水曜日 9:05'],
-    ['ko', '어제 AM 9:05', '수요일 AM 9:05']
+    ['de', /^gestern 09:05$/, /^Mittwoch 09:05$/],
+    ['hr', /^jučer 09:05$/, /^srijeda 09:05$/],
+    ['ja', /^昨日 9:05$/, /^水曜日 9:05$/],
+    ['ko', /^어제 \S+ 9:05$/, /^수요일 \S+ 9:05$/]
   ])('joins day and time the way of %s', (locale, yesterday, weekday) => {
-    expect(text('2027-03-11T09:05:00Z', { locale })).toBe(yesterday)
-    expect(text('2027-03-10T09:05:00Z', { locale })).toBe(weekday)
+    expect(text('2027-03-11T09:05:00Z', { locale })).toMatch(yesterday)
+    expect(text('2027-03-10T09:05:00Z', { locale })).toMatch(weekday)
   })
 
   it('changes at midnight and stays when the day is long gone', () => {
