@@ -5,5 +5,5 @@
   "libs/ngx-time-range-form-field": "1.1.0",
   "libs/ngx-overflow-tooltip": "1.1.0",
   "libs/ngx-chips-field": "1.0.0",
-  "libs/ngx-session-timeout": "1.0.0"
+  "libs/ngx-session-timeout": "1.1.0"
 }
