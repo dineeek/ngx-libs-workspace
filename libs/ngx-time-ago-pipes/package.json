@@ -1,0 +1,47 @@
+{
+  "name": "ngx-time-ago-pipes",
+  "version": "1.0.0",
+  "sideEffects": false,
+  "peerDependencies": {
+    "@angular/common": ">=16.0.0",
+    "@angular/core": ">=16.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "author": {
+    "name": "Dino Klicek",
+    "email": "dineeek@gmail.com"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dineeek/ngx-libs-workspace",
+    "directory": "libs/ngx-time-ago-pipes"
+  },
+  "description": "Angular pipes for time ago, relative time, durations, countdowns, date ranges and time zones. Live updates, every language of the browser, no date library.",
+  "keywords": [
+    "angular",
+    "pipe",
+    "time ago",
+    "relative time",
+    "duration",
+    "countdown",
+    "date range",
+    "time zone",
+    "calendar",
+    "moment",
+    "ngx-moment",
+    "timeago",
+    "intl",
+    "signals",
+    "ngx"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/dineeek/ngx-libs-workspace/blob/main/libs/ngx-time-ago-pipes/README.md",
+  "bugs": {
+    "url": "https://github.com/dineeek/ngx-libs-workspace/issues"
+  }
+}
