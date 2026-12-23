@@ -3,8 +3,8 @@
 # ngx-libs-workspace
 
 **A small family of Angular libraries: form controls built on Signal Forms, a
-tooltip directive and a session timeout. Free of Angular Material, CDK and
-`ControlValueAccessor`.**
+tooltip directive, a session timeout and time pipes. Free of Angular Material,
+CDK and `ControlValueAccessor`.**
 
 [![ci](https://github.com/dineeek/ngx-libs-workspace/actions/workflows/ci.yml/badge.svg)](https://github.com/dineeek/ngx-libs-workspace/actions/workflows/ci.yml)
 [![deploy playground](https://github.com/dineeek/ngx-libs-workspace/actions/workflows/deploy-playground.yml/badge.svg)](https://github.com/dineeek/ngx-libs-workspace/actions/workflows/deploy-playground.yml)
@@ -30,6 +30,7 @@ tooltip directive and a session timeout. Free of Angular Material, CDK and
 | [**ngx-overflow-tooltip**](./libs/ngx-overflow-tooltip)<br/><sub>Headless directive — flags whether a host element's text is ellipsized via `ResizeObserver` + `MutationObserver`, exposes an `isTruncated` signal so any tooltip surface (Material, custom popover, plain `title`) only fires when the content is actually clipped.</sub> | <img src="./libs/ngx-overflow-tooltip/screenshots/02-multi-line.png" width="220" alt="ngx-overflow-tooltip preview" />             | [![npm](https://img.shields.io/npm/v/ngx-overflow-tooltip.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-overflow-tooltip) [![dl](https://img.shields.io/npm/dw/ngx-overflow-tooltip.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-overflow-tooltip)                                 | [try it ↗](https://dineeek.github.io/ngx-libs-workspace/ngx-overflow-tooltip)         |
 | [**ngx-chips-field**](./libs/ngx-chips-field)<br/><sub>Chips / tags input — type, press Enter or comma, or paste a list; the value is a `string[]`. Works with Signal Forms, Reactive Forms and `ngModel` on Angular 22, from 22.3 on.</sub>                                                                                               | <img src="./libs/ngx-chips-field/screenshots/02-filled.png" width="220" alt="ngx-chips-field preview" />                           | [![npm](https://img.shields.io/npm/v/ngx-chips-field.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-chips-field) [![dl](https://img.shields.io/npm/dw/ngx-chips-field.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-chips-field)                                                     | [try it ↗](https://dineeek.github.io/ngx-libs-workspace/ngx-chips-field)              |
 | [**ngx-session-timeout**](./libs/ngx-session-timeout)<br/><sub>Idle detection and session timeout. Warning countdown, sign-out in all tabs, keepalive, correct after reload and sleep. Signals only, bring your own dialog.</sub>                                                                                                          | <img src="./libs/ngx-session-timeout/screenshots/01-warning.png" width="220" alt="ngx-session-timeout preview" />                  | [![npm](https://img.shields.io/npm/v/ngx-session-timeout.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-session-timeout) [![dl](https://img.shields.io/npm/dw/ngx-session-timeout.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-session-timeout)                                     | [try it ↗](https://dineeek.github.io/ngx-libs-workspace/ngx-session-timeout)          |
+| [**ngx-time-ago-pipes**](./libs/ngx-time-ago-pipes)<br/><sub>Pipes for time ago, countdowns, durations, date ranges and time zones. Live texts in every language of the browser, without a date library, for Angular 16 and later.</sub>                                                                                                   | <img src="./libs/ngx-time-ago-pipes/screenshots/01-feed.png" width="220" alt="ngx-time-ago-pipes preview" />                       | [![npm](https://img.shields.io/npm/v/ngx-time-ago-pipes.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-time-ago-pipes) [![dl](https://img.shields.io/npm/dw/ngx-time-ago-pipes.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-time-ago-pipes)                                         | [try it ↗](https://dineeek.github.io/ngx-libs-workspace/ngx-time-ago-pipes)           |
 
 ---
 
@@ -48,9 +49,10 @@ tooltip directive and a session timeout. Free of Angular Material, CDK and
 - OnPush change detection, zoneless-friendly setup.
 - Tree-shakable (`sideEffects: false`), npm-published with provenance.
 
-> The libraries support Angular 21 and 22, except `ngx-chips-field`, which needs
-> Angular 22 from 22.3 on. On Angular 21, `@angular/forms/signals` is still
-> marked `@experimental`. It is public API from Angular 22.
+> The libraries support Angular 21 and 22. `ngx-chips-field` needs Angular 22
+> from 22.3 on, and `ngx-time-ago-pipes` works from Angular 16 on. On Angular
+> 21, `@angular/forms/signals` is still marked `@experimental`. It is public API
+> from Angular 22.
 
 ---
 
@@ -68,7 +70,8 @@ ngx-libs-workspace/
    ├─ ngx-time-range-form-field/        # publishable
    ├─ ngx-overflow-tooltip/             # publishable
    ├─ ngx-chips-field/                  # publishable
-   └─ ngx-session-timeout/              # publishable
+   ├─ ngx-session-timeout/              # publishable
+   └─ ngx-time-ago-pipes/               # publishable
 ```
 
 ---
@@ -105,6 +108,7 @@ pnpm nx lint ngx-time-range-form-field
 pnpm nx lint ngx-overflow-tooltip
 pnpm nx lint ngx-chips-field
 pnpm nx lint ngx-session-timeout
+pnpm nx lint ngx-time-ago-pipes
 pnpm nx run-many -t lint            # everything
 pnpm nx affected -t lint            # only what changed vs. main
 ```
@@ -122,6 +126,7 @@ pnpm nx test ngx-time-range-form-field
 pnpm nx test ngx-overflow-tooltip
 pnpm nx test ngx-chips-field
 pnpm nx test ngx-session-timeout
+pnpm nx test ngx-time-ago-pipes
 pnpm nx run-many -t test            # everything
 pnpm nx affected -t test            # only what changed vs. main
 ```
@@ -136,6 +141,7 @@ pnpm ngx-time-range-form-field:test:ci
 pnpm ngx-overflow-tooltip:test:ci
 pnpm ngx-chips-field:test:ci
 pnpm ngx-session-timeout:test:ci
+pnpm ngx-time-ago-pipes:test:ci
 ```
 
 </details>
@@ -161,6 +167,7 @@ pnpm nx build ngx-time-range-form-field       # → dist/libs/ngx-time-range-for
 pnpm nx build ngx-overflow-tooltip            # → dist/libs/ngx-overflow-tooltip
 pnpm nx build ngx-chips-field                 # → dist/libs/ngx-chips-field
 pnpm nx build ngx-session-timeout             # → dist/libs/ngx-session-timeout
+pnpm nx build ngx-time-ago-pipes             # → dist/libs/ngx-time-ago-pipes
 pnpm nx build playground                      # → dist/apps/playground
 pnpm nx run-many -t build                     # everything
 ```
@@ -178,6 +185,7 @@ pnpm ngx-time-range-form-field:publish:dry-run
 pnpm ngx-overflow-tooltip:publish:dry-run
 pnpm ngx-chips-field:publish:dry-run
 pnpm ngx-session-timeout:publish:dry-run
+pnpm ngx-time-ago-pipes:publish:dry-run
 ```
 
 </details>
@@ -214,6 +222,7 @@ Publishing is fully automated for every library in this workspace:
    - [`publish-ngx-overflow-tooltip.yml`](./.github/workflows/publish-ngx-overflow-tooltip.yml)
    - [`publish-ngx-chips-field.yml`](./.github/workflows/publish-ngx-chips-field.yml)
    - [`publish-ngx-session-timeout.yml`](./.github/workflows/publish-ngx-session-timeout.yml)
+   - [`publish-ngx-time-ago-pipes.yml`](./.github/workflows/publish-ngx-time-ago-pipes.yml)
 
    Each runs `nx build <lib> --configuration=production` and
    `npm publish --provenance --access public` through npm

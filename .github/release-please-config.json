@@ -54,6 +54,13 @@
       "include-v-in-tag": false,
       "changelog-path": "CHANGELOG.md",
       "extra-files": []
+    },
+    "libs/ngx-time-ago-pipes": {
+      "package-name": "ngx-time-ago-pipes",
+      "tag-separator": "@",
+      "include-v-in-tag": false,
+      "changelog-path": "CHANGELOG.md",
+      "extra-files": []
     }
   }
 }

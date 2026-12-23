@@ -24,7 +24,8 @@
       ],
       "ngx-overflow-tooltip": ["./libs/ngx-overflow-tooltip/src/index.ts"],
       "ngx-chips-field": ["./libs/ngx-chips-field/src/index.ts"],
-      "ngx-session-timeout": ["./libs/ngx-session-timeout/src/index.ts"]
+      "ngx-session-timeout": ["./libs/ngx-session-timeout/src/index.ts"],
+      "ngx-time-ago-pipes": ["./libs/ngx-time-ago-pipes/src/index.ts"]
     },
     "strict": false,
     "noUncheckedSideEffectImports": false,

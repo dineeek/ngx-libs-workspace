@@ -35,6 +35,8 @@
     "ngx-chips-field:publish:dry-run": "pnpm nx build ngx-chips-field --configuration=production && npm publish dist/libs/ngx-chips-field --dry-run --access public",
     "ngx-session-timeout:test:ci": "pnpm jest ngx-session-timeout --coverage",
     "ngx-session-timeout:publish:dry-run": "pnpm nx build ngx-session-timeout --configuration=production && npm publish dist/libs/ngx-session-timeout --dry-run --access public",
+    "ngx-time-ago-pipes:test:ci": "pnpm jest ngx-time-ago-pipes --coverage",
+    "ngx-time-ago-pipes:publish:dry-run": "pnpm nx build ngx-time-ago-pipes --configuration=production && npm publish dist/libs/ngx-time-ago-pipes --dry-run --access public",
     "playground:build:prod": "nx build playground --prod --base-href ."
   },
   "private": true,
