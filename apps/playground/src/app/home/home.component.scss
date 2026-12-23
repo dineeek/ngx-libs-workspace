@@ -186,7 +186,7 @@
 .lib__cta {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: stretch;
   gap: 10px;
   min-width: 0;
 }
@@ -227,6 +227,9 @@
 }
 
 .lib__btn--code {
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
   background: var(--surface);
   border-color: var(--border);
   color: var(--text);
@@ -234,14 +237,36 @@
 }
 
 .lib__btn--code code {
+  padding: 9px 14px;
   font-family: var(--font-mono);
   font-size: 12px;
 }
 
-.lib__btn-hint {
+.lib__copy {
+  display: flex;
+  flex: 0 0 38px;
+  align-items: center;
+  justify-content: center;
+  border-left: 1px solid var(--border);
   color: var(--text-muted);
-  font-size: 11px;
-  font-weight: 500;
+}
+
+.lib__copy svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lib__btn--code:hover .lib__copy {
+  color: var(--text);
+}
+
+.lib__btn--code .lib__copy.lib__copy--done {
+  color: var(--ok);
 }
 
 .lib__btn--code:hover {
