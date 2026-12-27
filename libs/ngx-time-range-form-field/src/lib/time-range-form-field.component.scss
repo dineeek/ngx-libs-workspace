@@ -1,26 +1,28 @@
 :host {
-  --ngx-trff-font-family: inherit;
-  --ngx-trff-font-size: 0.95rem;
-  --ngx-trff-label-font-size: 0.8rem;
-  --ngx-trff-label-color: rgba(0, 0, 0, 0.6);
-  --ngx-trff-text-color: rgba(0, 0, 0, 0.87);
-  --ngx-trff-placeholder-color: rgba(0, 0, 0, 0.4);
-  --ngx-trff-border-color: rgba(0, 0, 0, 0.23);
-  --ngx-trff-border-hover-color: rgba(0, 0, 0, 0.52);
-  --ngx-trff-focus-color: #1976d2;
-  --ngx-trff-error-color: #b3261e;
-  --ngx-trff-background: transparent;
-  --ngx-trff-disabled-color: rgba(0, 0, 0, 0.38);
-  --ngx-trff-radius: 6px;
-  --ngx-trff-padding-y: 10px;
-  --ngx-trff-padding-x: 12px;
-  --ngx-trff-gap: 8px;
+  --_font-size: var(--ngx-trff-font-size, 0.95rem);
+  --_label-font-size: var(--ngx-trff-label-font-size, 0.8rem);
+  --_label-color: var(--ngx-trff-label-color, rgba(0, 0, 0, 0.6));
+  --_text-color: var(--ngx-trff-text-color, rgba(0, 0, 0, 0.87));
+  --_placeholder-color: var(--ngx-trff-placeholder-color, rgba(0, 0, 0, 0.4));
+  --_border-color: var(--ngx-trff-border-color, rgba(0, 0, 0, 0.23));
+  --_border-hover-color: var(
+    --ngx-trff-border-hover-color,
+    rgba(0, 0, 0, 0.52)
+  );
+  --_focus-color: var(--ngx-trff-focus-color, #1976d2);
+  --_error-color: var(--ngx-trff-error-color, #b3261e);
+  --_background: var(--ngx-trff-background, transparent);
+  --_disabled-color: var(--ngx-trff-disabled-color, rgba(0, 0, 0, 0.38));
+  --_radius: var(--ngx-trff-radius, 6px);
+  --_padding-y: var(--ngx-trff-padding-y, 10px);
+  --_padding-x: var(--ngx-trff-padding-x, 12px);
+  --_gap: var(--ngx-trff-gap, 8px);
 
   display: block;
   width: 100%;
-  font-family: var(--ngx-trff-font-family);
-  font-size: var(--ngx-trff-font-size);
-  color: var(--ngx-trff-text-color);
+  font-family: var(--ngx-trff-font-family, inherit);
+  font-size: var(--_font-size);
+  color: var(--_text-color);
 }
 
 .field {
@@ -30,51 +32,49 @@
 }
 
 .field__label {
-  font-size: var(--ngx-trff-label-font-size);
-  color: var(--ngx-trff-label-color);
+  font-size: var(--_label-font-size);
+  color: var(--_label-color);
   font-weight: 500;
   letter-spacing: 0.01em;
 }
 
 .field__required {
   margin-left: 2px;
-  color: var(--ngx-trff-error-color);
+  color: var(--_error-color);
 }
 
 .field__control {
   display: flex;
   align-items: center;
-  gap: var(--ngx-trff-gap);
-  padding: var(--ngx-trff-padding-y) var(--ngx-trff-padding-x);
-  background: var(--ngx-trff-background);
-  border: 1px solid var(--ngx-trff-border-color);
-  border-radius: var(--ngx-trff-radius);
+  gap: var(--_gap);
+  padding: var(--_padding-y) var(--_padding-x);
+  background: var(--_background);
+  border: 1px solid var(--_border-color);
+  border-radius: var(--_radius);
   transition:
     border-color 0.15s ease,
     box-shadow 0.15s ease;
 }
 
 .field__control:hover {
-  border-color: var(--ngx-trff-border-hover-color);
+  border-color: var(--_border-hover-color);
 }
 
 .field__control:focus-within {
-  border-color: var(--ngx-trff-focus-color);
-  box-shadow: 0 0 0 3px
-    color-mix(in srgb, var(--ngx-trff-focus-color) 20%, transparent);
+  border-color: var(--_focus-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--_focus-color) 20%, transparent);
 }
 
 .field--invalid .field__control {
-  border-color: var(--ngx-trff-error-color);
+  border-color: var(--_error-color);
 }
 
 .field--invalid .field__control:focus-within {
-  box-shadow: 0 0 0 3px
-    color-mix(in srgb, var(--ngx-trff-error-color) 20%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--_error-color) 20%, transparent);
 }
 
 .field--disabled .field__control {
-  color: var(--ngx-trff-disabled-color);
+  color: var(--_disabled-color);
   background: rgba(0, 0, 0, 0.02);
   cursor: not-allowed;
 }
@@ -92,11 +92,11 @@
 }
 
 .field__input::placeholder {
-  color: var(--ngx-trff-placeholder-color);
+  color: var(--_placeholder-color);
 }
 
 .field__input:read-only {
-  color: var(--ngx-trff-disabled-color);
+  color: var(--_disabled-color);
   cursor: default;
 }
 
@@ -110,7 +110,7 @@
 
 .field__separator {
   flex: none;
-  color: var(--ngx-trff-placeholder-color);
+  color: var(--_placeholder-color);
   user-select: none;
 }
 
@@ -125,7 +125,7 @@
   background: transparent;
   border: 0;
   border-radius: 50%;
-  color: var(--ngx-trff-label-color);
+  color: var(--_label-color);
   cursor: pointer;
   transition:
     background 0.1s ease,
@@ -134,11 +134,11 @@
 
 .field__reset:hover {
   background: rgba(0, 0, 0, 0.06);
-  color: var(--ngx-trff-text-color);
+  color: var(--_text-color);
 }
 
 .field__reset:focus-visible {
-  outline: 2px solid var(--ngx-trff-focus-color);
+  outline: 2px solid var(--_focus-color);
   outline-offset: 1px;
 }
 

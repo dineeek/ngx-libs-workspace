@@ -115,7 +115,7 @@ schema — bind them directly only when using the component without `[formField]
 | Input                      | Type                                               | Default         | Description                                                                                                                                            |
 | -------------------------- | -------------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `label`                    | `string`                                           | `''`            | Visible label rendered above the field. When set, becomes the group's `aria-labelledby` target.                                                        |
-| `startPlaceholder`         | `string`                                           | `'Start'`       | Accessible name of the start input when `startLabel` is not set. Browsers do not show a placeholder in a time input.                                   |
+| `startPlaceholder`         | `string`                                           | `'Start'`       | Name of the start input for screen readers when `startLabel` is not set, read after `label`. Browsers do not show a placeholder in a time input.       |
 | `endPlaceholder`           | `string`                                           | `'End'`         | The same for the end input and `endLabel`.                                                                                                             |
 | `startLabel`               | `string \| null`                                   | `null`          | Override the start input's accessible name. Defaults to `startPlaceholder` when `null`.                                                                |
 | `endLabel`                 | `string \| null`                                   | `null`          | Override the end input's accessible name. Defaults to `endPlaceholder` when `null`.                                                                    |
@@ -255,18 +255,14 @@ the reset button announcement with `resetLabel`.
 ## Styling
 
 The component ships a minimal outlined field. To restyle it, set these custom
-properties on `ngx-time-range-form-field` in the stylesheet of the component
-that uses it:
+properties on the component or on any parent, for example once for the whole
+app:
 
 ```css
-ngx-time-range-form-field {
+:root {
   --ngx-trff-focus-color: #00796b;
 }
 ```
-
-In a global stylesheet add a class to the selector, such as
-`ngx-time-range-form-field.my-field`, because the tag or the class alone does
-not override the defaults. A value set on a parent element has no effect.
 
 | Property                        | Default               |
 | ------------------------------- | --------------------- |
