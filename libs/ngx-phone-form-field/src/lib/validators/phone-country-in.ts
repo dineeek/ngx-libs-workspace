@@ -19,9 +19,8 @@ import { CountryCode, parsePhoneNumberFromString } from 'libphonenumber-js/max'
  * - Parseable value with country NOT in `allowed` — emits
  *   `{ kind: 'disallowedCountry' }`.
  * - **Unparseable value** — also emits `{ kind: 'disallowedCountry' }` on
- *   the principle "no detected country ⇒ not in the allowed list". Compose
- *   with `phoneValid(p)` first if you'd prefer unparseable input to surface
- *   as `'invalidPhone'` instead.
+ *   the principle "no detected country ⇒ not in the allowed list". With
+ *   `phoneValid(p)` in the same schema the field reports both errors.
  */
 export function phoneCountryIn<
   TValue extends string | null | undefined,

@@ -383,18 +383,14 @@ type IPhoneCountry = {
 ## Styling
 
 The component ships a minimal outlined field. To restyle it, set these custom
-properties on `ngx-phone-form-field` in the stylesheet of the component that
-uses it:
+properties on the component or on any parent, for example once for the whole
+app:
 
 ```css
-ngx-phone-form-field {
+:root {
   --ngx-pff-focus-color: #00796b;
 }
 ```
-
-In a global stylesheet add a class to the selector, such as
-`ngx-phone-form-field.my-field`, because the tag or the class alone does not
-override the defaults. A value set on a parent element has no effect.
 
 | Property                       | Default                          |
 | ------------------------------ | -------------------------------- |
@@ -417,13 +413,17 @@ override the defaults. A value set on a parent element has no effect.
 | `--ngx-pff-padding-x`          | `12px`                           |
 | `--ngx-pff-gap`                | `10px`                           |
 | `--ngx-pff-popover-max-height` | `280px`                          |
+| `--ngx-pff-flag-width`         | `1.4em`                          |
+| `--ngx-pff-flag-radius`        | `2px`                            |
 
 ## Bundle notes
 
 The library imports `libphonenumber-js/max`. Its metadata is about 157 KB before
-compression, the one of `libphonenumber-js/min` about 84 KB. A bundler with an
-alias option, such as `alias` in esbuild, can replace `max` with `min`. `paths`
-in `tsconfig.json` does not work for this.
+compression, the one of `libphonenumber-js/min` about 84 KB. If you run esbuild
+yourself, its `alias` option can replace `max` with `min`. Add
+`libphonenumber-js` to your own dependencies first, because esbuild looks for
+the replacement in your app. The default Angular CLI builder has no alias
+option.
 
 With `min` the validation gets weaker. `phoneTypeIn` lets numbers of most
 countries pass, because their line type is unknown, and `phoneValid` accepts
