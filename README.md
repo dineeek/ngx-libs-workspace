@@ -235,8 +235,8 @@ the README, its pictures and the changelog link work.
 The first version of a new library is published by hand, without provenance:
 
 1. Set `repository.directory` to `libs/<lib>` in `libs/<lib>/package.json`.
-   Without it the pictures and relative links of the README are broken on npm.
-   Build the library with `pnpm nx build <lib>` and run
+   Without it, pictures and links with a relative path are broken on npm. Build
+   the library with `pnpm nx build <lib>` and run
    `npm publish ./dist/libs/<lib> --access public`. npm shows the version
    `0.0.0-stage` for a few minutes before yours is live.
 2. Create the GitHub Release `<lib>@1.0.0` on the last commit that changed
