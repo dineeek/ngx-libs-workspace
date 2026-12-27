@@ -47,7 +47,8 @@ CDK and `ControlValueAccessor`.**
   `readonly`, `disabled`, `validate`, …) is owned by the consumer's `form()`
   definition.
 - OnPush change detection, zoneless-friendly setup.
-- Tree-shakable (`sideEffects: false`), npm-published with provenance.
+- Tree-shakable (`sideEffects: false`). Versions published from GitHub Actions
+  have npm provenance.
 
 > The libraries support Angular 21 and 22. `ngx-chips-field` needs Angular 22
 > from 22.3 on, and `ngx-time-ago-pipes` works from Angular 16 on. On Angular
@@ -167,7 +168,7 @@ pnpm nx build ngx-time-range-form-field       # → dist/libs/ngx-time-range-for
 pnpm nx build ngx-overflow-tooltip            # → dist/libs/ngx-overflow-tooltip
 pnpm nx build ngx-chips-field                 # → dist/libs/ngx-chips-field
 pnpm nx build ngx-session-timeout             # → dist/libs/ngx-session-timeout
-pnpm nx build ngx-time-ago-pipes             # → dist/libs/ngx-time-ago-pipes
+pnpm nx build ngx-time-ago-pipes              # → dist/libs/ngx-time-ago-pipes
 pnpm nx build playground                      # → dist/apps/playground
 pnpm nx run-many -t build                     # everything
 ```
@@ -226,8 +227,27 @@ Publishing is fully automated for every library in this workspace:
 
    Each runs `nx build <lib> --configuration=production` and
    `npm publish --provenance --access public` through npm
-   [trusted publishing](https://docs.npmjs.com/trusted-publishers). The first
-   version of a new package is published by hand.
+   [trusted publishing](https://docs.npmjs.com/trusted-publishers).
+
+The first version of a new library is published by hand, without provenance:
+
+1. Build it with `pnpm nx build <lib>` and run
+   `npm publish ./dist/libs/<lib> --access public`. npm shows the version
+   `0.0.0-stage` for a few minutes before yours is live.
+2. Create the GitHub Release `<lib>@1.0.0` on the last commit that changed
+   `libs/<lib>`. `release-please` lists only the changes after that commit. If
+   the publish workflow starts here, it fails, because the version is already on
+   npm.
+3. Close the release PR that `release-please` opened before that. It repeats the
+   changes of 1.0.0.
+4. Before you merge the next release PR, sign in with `npm login` and allow the
+   workflow to publish. This permission expires when no publish succeeds within
+   2 days. In that case, delete it in the package settings on npmjs.com and run
+   the command again.
+
+   ```shell
+   npx -y npm@11.21.3 trust github <lib> --repo dineeek/ngx-libs-workspace --file publish-<lib>.yml --allow-publish
+   ```
 
 Consumer-facing docs live in each lib's README — see the table at the top.
 
