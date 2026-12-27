@@ -255,10 +255,11 @@ the reset button announcement with `resetLabel`.
 ## Styling
 
 The component ships a minimal outlined field. To restyle it, set these custom
-properties on the component or on any parent, for example once for the whole
-app:
+properties on the component or on any parent. To set them once for the whole
+app, use your global stylesheet:
 
 ```css
+/* styles.css */
 :root {
   --ngx-trff-focus-color: #00796b;
 }

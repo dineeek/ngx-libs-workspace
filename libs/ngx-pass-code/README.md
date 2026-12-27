@@ -162,7 +162,8 @@ unchanged for the text mode.
 ## Theming
 
 Set these CSS custom properties on `ngx-pass-code` or on any parent, no
-`::ng-deep` needed.
+`::ng-deep` needed. To use the font of your app, set it by name. The value
+`inherit` gives the default font.
 
 | Custom property                  | Default                               |
 | -------------------------------- | ------------------------------------- |
