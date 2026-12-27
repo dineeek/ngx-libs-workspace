@@ -1,11 +1,10 @@
 # ngx-numeric-range-form-field
 
-A reactive Angular custom form control for a composite **numeric range** — two
-number inputs (minimum, maximum) exposed as a single value. Built on **Angular
-21 Signal Forms** (`FormValueControl`) with no `ControlValueAccessor`, no
-Angular Material, no third-party runtime dependencies.
+Two number inputs that work as one form field, for Angular 21 and 22. They share
+one label, one error state, one reset button and one value,
+`{ minimum, maximum }`.
 
-![ngx-numeric-range-form-field](https://github.com/dineeek/ngx-libs-workspace/blob/main/libs/ngx-numeric-range-form-field/screenshots/02-filled.png)
+![A range turns invalid when the maximum is below the minimum, then valid again, and the reset button clears both sides](./screenshots/00-demo.gif)
 
 <p align="start">
     <a href="https://www.npmjs.com/package/ngx-numeric-range-form-field"><img alt="weekly downloads from npm" src="https://img.shields.io/npm/dw/ngx-numeric-range-form-field.svg?style=flat-square"></a>
@@ -22,32 +21,27 @@ Angular Material, no third-party runtime dependencies.
 
 ## Features
 
-- Two-input composite numeric range rendered as one field
-- Plug & play with Angular **Signal Forms** via `FormValueControl`
-  (`[formField]`)
-- Ships four composable validator helpers — `numericRangeOrderValid`,
-  `numericRangeBounds`, `numericRangeBothFilled`, `numericRangeWidth`
-- Typed `NumericRangeErrorKind` contract for error-key matching
-- Schema-driven validation (`required`, `readonly`, `disabled`, `validate`, …)
-  owned by the consumer's `form()` definition
-- Accessible by default — visible label wires to the group via
-  `aria-labelledby`; per-input announcements compose `<group> <side>`
-- Native numeric-input attributes pass-through (`step`, `autocomplete`, per-side
-  `name` / `min` / `max`)
-- Custom outlined field styling — reskin via CSS custom properties without
-  `::ng-deep`
-- Tree-shakable (`sideEffects: false`)
-- Zero runtime dependencies — no Angular Material, no CDK
+- Validators for the four usual rules: the order of both sides, a lower and an
+  upper limit, both sides filled, and how wide the range may be.
+- Typed error kinds, so you can show your own text for each rule.
+- One side can be read-only while the other one stays editable.
+- A screen reader hears the label with each side, for example "Price range
+  From".
+- `step`, `min`, `max`, `name` and `autocomplete` reach the native inputs.
+- Connects to Signal Forms with `[formField]`, or to a plain signal with
+  `[(value)]`.
+- Colors, sizes and font are CSS custom properties, no `::ng-deep`.
+- Needs only Angular. No Angular Material, no CDK.
 
 > On Angular 21, `@angular/forms/signals` is still marked `@experimental`. It is
 > public API from Angular 22.
 
 ## At a glance
 
-|                                                                                                                                                      |                                                                                                                                                                    |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Empty**<br/>![empty](https://github.com/dineeek/ngx-libs-workspace/blob/main/libs/ngx-numeric-range-form-field/screenshots/01-empty.png)           | **Filled**<br/>![filled](https://github.com/dineeek/ngx-libs-workspace/blob/main/libs/ngx-numeric-range-form-field/screenshots/02-filled.png)                      |
-| **Read-only**<br/>![readonly](https://github.com/dineeek/ngx-libs-workspace/blob/main/libs/ngx-numeric-range-form-field/screenshots/03-readonly.png) | **Invalid order**<br/>![invalid](https://github.com/dineeek/ngx-libs-workspace/blob/main/libs/ngx-numeric-range-form-field/screenshots/04-error-invalid-range.png) |
+|                                                              |                                                                            |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| **Empty**<br/>![empty](./screenshots/01-empty.png)           | **Filled**<br/>![filled](./screenshots/02-filled.png)                      |
+| **Read-only**<br/>![readonly](./screenshots/03-readonly.png) | **Invalid order**<br/>![invalid](./screenshots/04-error-invalid-range.png) |
 
 ## Install
 
@@ -146,7 +140,7 @@ case — pair them with `required(p)` or `numericRangeBothFilled(p)` when
 
 Fails with `{ kind: 'invalidRange' }` when `maximum < minimum`.
 
-![invalid range](https://github.com/dineeek/ngx-libs-workspace/blob/main/libs/ngx-numeric-range-form-field/screenshots/04-error-invalid-range.png)
+![invalid range](./screenshots/04-error-invalid-range.png)
 
 ```typescript
 import { numericRangeOrderValid } from 'ngx-numeric-range-form-field'
@@ -163,7 +157,7 @@ Keeps both sides within consumer-supplied bounds. Emits
 the floor and `{ kind: 'max', message: 'Maximum must not exceed …' }` when a
 side is above the ceiling. Pass `min` or `max` alone for one-sided bounds.
 
-![bounds error](https://github.com/dineeek/ngx-libs-workspace/blob/main/libs/ngx-numeric-range-form-field/screenshots/05-error-bounds.png)
+![bounds error](./screenshots/05-error-bounds.png)
 
 ```typescript
 import { numericRangeBounds } from 'ngx-numeric-range-form-field'

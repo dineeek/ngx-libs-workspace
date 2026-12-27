@@ -1,12 +1,10 @@
 # ngx-phone-form-field
 
-A reactive Angular custom form control for **international phone numbers** —
-country picker with flags + national-number input rendered as a single field,
-exposed as one E.164 string. Built on **Angular Signal Forms**
-(`FormValueControl`) with no `ControlValueAccessor`, no Angular Material, no
-CDK.
+International phone number field for Angular 21 and 22. The user picks a country
+and types the number as usual, and your form gets one E.164 string such as
+`+12015550123`.
 
-![ngx-phone-form-field](https://github.com/dineeek/ngx-libs-workspace/blob/main/libs/ngx-phone-form-field/screenshots/02-filled.png)
+![A US number is formatted while typing, then Croatia is picked from the country search and a second number is typed](./screenshots/00-demo.gif)
 
 <p align="start">
     <a href="https://www.npmjs.com/package/ngx-phone-form-field"><img alt="weekly downloads from npm" src="https://img.shields.io/npm/dw/ngx-phone-form-field.svg?style=flat-square"></a>
@@ -23,37 +21,29 @@ CDK.
 
 ## Features
 
-- One composite field — country selector + national-number input — with a single
-  E.164 string value (`'+12015550123'`)
-- Plug & play with Angular **Signal Forms** via `FormValueControl`
-  (`[formField]`)
-- **AsYouType formatting** powered by `libphonenumber-js/max` (full metadata,
-  line-type aware)
-- **Country auto-detect** from `navigator.language` — overridable per field with
-  `initialCountry`
-- **Custom country list** — pass a `[countries]` subset (e.g. only the countries
-  you ship to) and the picker filters automatically
-- Built-in **search-by-name / dial-code** popover with full keyboard navigation
-  — no Material, no CDK
-- Ships four composable validator helpers — `phoneValid`, `phonePossible`,
-  `phoneCountryIn`, `phoneTypeIn`
-- Schema-driven validation (`required`, `readonly`, `disabled`, `validate`, …)
-  owned by the consumer's `form()` definition
-- Custom outlined field styling — reskin via CSS custom properties without
-  `::ng-deep`
-- SVG flags via
-  [`country-flag-icons`](https://www.npmjs.com/package/country-flag-icons)
-- Tree-shakable (`sideEffects: false`)
+- Formats the number while the user types, with the rules of the country from
+  [`libphonenumber-js`](https://www.npmjs.com/package/libphonenumber-js).
+- Country picker with flags. It finds a country by name or dial code and works
+  with the keyboard.
+- Starts with the country of the browser language, or with the one you set. A
+  number that starts with `+` switches the country by itself.
+- `[countries]` limits the picker to the countries you serve.
+- Validators for a valid number, a possible length, allowed countries and
+  allowed line types, for example mobile only.
+- Connects to Signal Forms with `[formField]`, or to a plain signal with
+  `[(value)]`.
+- Colors, sizes and font are CSS custom properties, no `::ng-deep`.
+- No Angular Material, no CDK.
 
 > On Angular 21, `@angular/forms/signals` is still marked `@experimental`. It is
 > public API from Angular 22.
 
 ## At a glance
 
-|                                                                                                                                                    |                                                                                                                                                   |
-| -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Empty**<br/>![empty](https://github.com/dineeek/ngx-libs-workspace/blob/main/libs/ngx-phone-form-field/screenshots/01-empty.png)                 | **Filled (formatted)**<br/>![filled](https://github.com/dineeek/ngx-libs-workspace/blob/main/libs/ngx-phone-form-field/screenshots/02-filled.png) |
-| **Country picker**<br/>![picker](https://github.com/dineeek/ngx-libs-workspace/blob/main/libs/ngx-phone-form-field/screenshots/03-picker-open.png) | **Type to search**<br/>![search](https://github.com/dineeek/ngx-libs-workspace/blob/main/libs/ngx-phone-form-field/screenshots/04-search.png)     |
+|                                                                    |                                                                   |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| **Empty**<br/>![empty](./screenshots/01-empty.png)                 | **Filled (formatted)**<br/>![filled](./screenshots/02-filled.png) |
+| **Country picker**<br/>![picker](./screenshots/03-picker-open.png) | **Type to search**<br/>![search](./screenshots/04-search.png)     |
 
 ## Install
 
@@ -61,11 +51,10 @@ CDK.
 npm install ngx-phone-form-field
 ```
 
-`libphonenumber-js` and `country-flag-icons` are bundled as runtime dependencies
-— no extra install needed.
+`libphonenumber-js` and `country-flag-icons` are installed with it.
 
-Peer dependencies: `@angular/common`, `@angular/core`, `@angular/forms` (all
-`>=21.0.7 <23.0.0`).
+Peer dependencies: `@angular/common`, `@angular/core`, `@angular/forms` and
+`@angular/platform-browser`, all `>=21.0.7 <23.0.0`.
 
 ## Usage
 
@@ -285,7 +274,7 @@ country, therefore not allowed" and also fails with `disallowedCountry`. With
 `phoneValid(p)` first and show only the first error if you want `invalidPhone`
 for such input.
 
-![disallowed-country error](https://github.com/dineeek/ngx-libs-workspace/blob/main/libs/ngx-phone-form-field/screenshots/06-error-disallowed-country.png)
+![disallowed-country error](./screenshots/06-error-disallowed-country.png)
 
 ```typescript
 import { phoneCountryIn } from 'ngx-phone-form-field'
@@ -306,7 +295,7 @@ premium-rate / shared-cost numbers. Fails with
 `{ kind: 'disallowedPhoneType' }`. Backed by `libphonenumber-js/max`'s line
 metadata.
 
-![phone-type error](https://github.com/dineeek/ngx-libs-workspace/blob/main/libs/ngx-phone-form-field/screenshots/05-error-line-type.png)
+![phone-type error](./screenshots/05-error-line-type.png)
 
 ```typescript
 import { phoneTypeIn } from 'ngx-phone-form-field'

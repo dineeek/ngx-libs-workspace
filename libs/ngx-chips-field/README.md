@@ -5,7 +5,7 @@ comma, or paste a list. The value is a plain `string[]`. It works with Signal
 Forms, Reactive Forms and `ngModel`, and needs neither Angular Material nor the
 CDK.
 
-![ngx-chips-field](./screenshots/02-filled.png)
+![Adding a chip with Enter, pasting a list, a highlighted duplicate, and removing chips with Backspace](./screenshots/00-demo.gif)
 
 <p align="start">
     <a href="https://www.npmjs.com/package/ngx-chips-field"><img alt="weekly downloads from npm" src="https://img.shields.io/npm/dw/ngx-chips-field.svg?style=flat-square"></a>
