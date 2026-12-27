@@ -103,9 +103,9 @@ The emitted value type is `string | null`:
   (e.g. `'+12015550123'`).
 - **In-progress typing** — a partial `+<dialcode><digits>` string while the user
   is still entering enough digits for `libphonenumber-js` to recognise a number
-  (e.g. `'+12'` after typing the second digit). This lets consumers observe
-  progress in real time; pair the component with the `phoneValid()` validator
-  below if you need strict E.164 validity before accepting the value.
+  (e.g. `'+12'` after typing `2` with the US selected). This lets consumers
+  observe progress in real time; pair the component with the `phoneValid()`
+  validator below if you need strict E.164 validity before accepting the value.
 
 If `initialCountry` is omitted, the field auto-detects the country from
 `navigator.language` and falls back to `'US'`.
@@ -184,7 +184,7 @@ Need a longer subset? Filter the curated list directly:
 ```typescript
 import { getDefaultCountries } from 'ngx-phone-form-field'
 
-// Every European country libphonenumber-js knows about.
+// A list of European countries, change it to the ones you need.
 const europe = getDefaultCountries()
   .filter(c =>
     [
@@ -280,10 +280,10 @@ Restricts the parsed country to a whitelist of
 also constrain the picker.
 
 **Note:** unparseable input (e.g. random text) is treated as "no detected
-country, therefore not allowed" and also fails with `disallowedCountry`. If
-you'd prefer unparseable values to surface as `invalidPhone` instead, compose
-this validator with `phoneValid(p)` first — `phoneValid` will own the
-parseability check and `phoneCountryIn` will only see input it can reason about.
+country, therefore not allowed" and also fails with `disallowedCountry`. With
+`phoneValid(p)` in the same schema the field reports both errors. Put
+`phoneValid(p)` first and show only the first error if you want `invalidPhone`
+for such input.
 
 ![disallowed-country error](https://github.com/dineeek/ngx-libs-workspace/blob/main/libs/ngx-phone-form-field/screenshots/06-error-disallowed-country.png)
 
@@ -320,7 +320,7 @@ phoneForm = form<string | null>(this.phoneValue, p => {
 
 Allowed `NumberType` values: `'MOBILE'`, `'FIXED_LINE'`,
 `'FIXED_LINE_OR_MOBILE'`, `'PREMIUM_RATE'`, `'SHARED_COST'`,
-`'PERSONAL_NUMBER'`, `'TOLL_FREE'`, `'VOICEMAIL'`, `'VOIP'`, `'UAN'`.
+`'PERSONAL_NUMBER'`, `'TOLL_FREE'`, `'VOICEMAIL'`, `'VOIP'`, `'UAN'`, `'PAGER'`.
 
 Reading errors in a template:
 
@@ -382,8 +382,19 @@ type IPhoneCountry = {
 
 ## Styling
 
-The component ships a minimal outlined field. Override these custom properties
-on the host (or anywhere in the cascade) to restyle:
+The component ships a minimal outlined field. To restyle it, set these custom
+properties on `ngx-phone-form-field` in the stylesheet of the component that
+uses it:
+
+```css
+ngx-phone-form-field {
+  --ngx-pff-focus-color: #00796b;
+}
+```
+
+In a global stylesheet add a class to the selector, such as
+`ngx-phone-form-field.my-field`, because the tag or the class alone does not
+override the defaults. A value set on a parent element has no effect.
 
 | Property                       | Default                          |
 | ------------------------------ | -------------------------------- |
@@ -407,17 +418,16 @@ on the host (or anywhere in the cascade) to restyle:
 | `--ngx-pff-gap`                | `10px`                           |
 | `--ngx-pff-popover-max-height` | `280px`                          |
 
-The flag size inside the picker trigger and options is governed by
-`--ngx-pff-flag-width` (default `1.4em` in the picker) — override on the host to
-scale flags up or down.
-
 ## Bundle notes
 
-`libphonenumber-js/max` ships full metadata (~250 KB, line-type aware) — this is
-required by `phoneTypeIn`. If you do not need line-type validation and want the
-smaller `min` build, alias it via your bundler's `resolve.alias` (webpack/vite)
-or `paths` (esbuild) — the rest of the lib's API surface is identical across the
-metadata variants.
+The library imports `libphonenumber-js/max`. Its metadata is about 157 KB before
+compression, the one of `libphonenumber-js/min` about 84 KB. A bundler with an
+alias option, such as `alias` in esbuild, can replace `max` with `min`. `paths`
+in `tsconfig.json` does not work for this.
+
+With `min` the validation gets weaker. `phoneTypeIn` lets numbers of most
+countries pass, because their line type is unknown, and `phoneValid` accepts
+some numbers that `max` rejects, for example `+49111111111`.
 
 ## License
 

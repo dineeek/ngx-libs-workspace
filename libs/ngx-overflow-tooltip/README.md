@@ -29,8 +29,8 @@ every list row, even the short ones whose text fits comfortably. This directive
 plugs that gap.
 
 The closest existing Angular package
-([ngx-ellipsis-tooltip](https://www.npmjs.com/package/ngx-ellipsis-tooltip))
-hasn't been touched since 2022 (Angular 11). The closely-named
+([ngx-ellipsis-tooltip](https://www.npmjs.com/package/ngx-ellipsis-tooltip)) had
+its last release in December 2021, for Angular 11. The closely-named
 [ngx-ellipsis](https://www.npmjs.com/package/ngx-ellipsis) does the opposite job
 — it _forces_ multi-line truncation rather than _detecting_ it.
 
@@ -48,8 +48,8 @@ hasn't been touched since 2022 (Angular 11). The closely-named
   measurement pass
 - Runs measurements outside the Angular zone; only the signal flip re-enters
   when the value actually changes
-- SSR-safe — skips wiring entirely when `ResizeObserver` is missing
-- Works with zoneless Angular (`provideExperimentalZonelessChangeDetection`)
+- SSR-safe — measures only in the browser, and only when `ResizeObserver` exists
+- Works with zoneless Angular (`provideZonelessChangeDetection`)
 - `truncatedChange` output for code-side consumers
 - Tree-shakable (`sideEffects: false`)
 
@@ -171,7 +171,7 @@ export class ParentComponent {
 Or grab the directive instance via `viewChild`:
 
 ```typescript
-import { viewChild } from '@angular/core'
+import { effect, viewChild } from '@angular/core'
 
 readonly oft = viewChild.required(OverflowTooltipDirective)
 
@@ -248,9 +248,9 @@ template can read.
 
 ## SSR / older browsers
 
-If `ResizeObserver` is undefined at construction time (typical for SSR
-pre-render), the directive skips wiring entirely and leaves `isTruncated()` at
-`false`. Hydration on the client side then runs the normal measurement path.
+The directive starts in `afterNextRender`, which Angular runs only in the
+browser, so nothing is measured on the server and `isTruncated()` is `false`
+there. In a browser without `ResizeObserver` it stays `false` too.
 
 ## License
 
