@@ -31,8 +31,13 @@ jobs:
 
       - run: pnpm playground:build:prod
 
-      - name: Copy index.html to 404.html for SPA fallback
-        run: cp dist/apps/playground/index.html dist/apps/playground/404.html
+      - name: Give every demo its own page, a deep link answers 404 without it
+        working-directory: dist/apps/playground
+        run: |
+          cp index.html 404.html
+          for library in "$GITHUB_WORKSPACE"/libs/*/; do
+            cp index.html "$(basename "$library").html"
+          done
 
       - uses: actions/configure-pages@v6
 
