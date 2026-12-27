@@ -1,17 +1,22 @@
 :host {
-  --ngx-pass-code-slot-width: 44px;
-  --ngx-pass-code-slot-min-width: 32px;
-  --ngx-pass-code-slot-height: 54px;
-  --ngx-pass-code-slot-gap: 4px;
-  --ngx-pass-code-slot-radius: 6px;
-  --ngx-pass-code-slot-bg: transparent;
-  --ngx-pass-code-color: #0c0c0d;
-  --ngx-pass-code-border-color: #aeaeb5;
-  --ngx-pass-code-border-width: 2px;
-  --ngx-pass-code-invalid-color: #b90d0d;
-  --ngx-pass-code-font-family: 'Helvetica Neue', Arial, sans-serif;
-  --ngx-pass-code-font-size: 1.75rem;
-  --ngx-pass-code-font-weight: 400;
+  --_slot-width: var(--ngx-pass-code-slot-width, 44px);
+  --_slot-min-width: var(--ngx-pass-code-slot-min-width, 32px);
+  --_slot-height: var(--ngx-pass-code-slot-height, 54px);
+  --_slot-gap: var(--ngx-pass-code-slot-gap, 4px);
+  --_slot-radius: var(--ngx-pass-code-slot-radius, 6px);
+  --_slot-bg: var(--ngx-pass-code-slot-bg, transparent);
+  --_color: var(--ngx-pass-code-color, #0c0c0d);
+  --_border-color: var(--ngx-pass-code-border-color, #aeaeb5);
+  --_border-width: var(--ngx-pass-code-border-width, 2px);
+  --_invalid-color: var(--ngx-pass-code-invalid-color, #b90d0d);
+  --_font-family: var(
+    --ngx-pass-code-font-family,
+    'Helvetica Neue',
+    Arial,
+    sans-serif
+  );
+  --_font-size: var(--ngx-pass-code-font-size, 1.75rem);
+  --_font-weight: var(--ngx-pass-code-font-weight, 400);
 
   .container {
     display: flex;
@@ -21,36 +26,35 @@
   }
 
   input {
-    flex: 0 1 var(--ngx-pass-code-slot-width);
-    min-width: var(--ngx-pass-code-slot-min-width);
-    height: var(--ngx-pass-code-slot-height);
-    border-radius: var(--ngx-pass-code-slot-radius);
-    margin: var(--ngx-pass-code-slot-gap);
-    background: var(--ngx-pass-code-slot-bg);
+    flex: 0 1 var(--_slot-width);
+    min-width: var(--_slot-min-width);
+    height: var(--_slot-height);
+    border-radius: var(--_slot-radius);
+    margin: var(--_slot-gap);
+    background: var(--_slot-bg);
     line-height: 2.25rem;
-    font-family: var(--ngx-pass-code-font-family);
-    font-size: var(--ngx-pass-code-font-size);
-    font-weight: var(--ngx-pass-code-font-weight);
+    font-family: var(--_font-family);
+    font-size: var(--_font-size);
+    font-weight: var(--_font-weight);
     text-align: center;
-    color: var(--ngx-pass-code-color);
-    border: var(--ngx-pass-code-border-width) solid
-      var(--ngx-pass-code-border-color);
+    color: var(--_color);
+    border: var(--_border-width) solid var(--_border-color);
     transition: box-shadow linear 0.2s;
   }
 
   input:focus {
     outline: none;
-    box-shadow: 0 0 12px var(--ngx-pass-code-border-color);
+    box-shadow: 0 0 12px var(--_border-color);
   }
 
   .invalid-input {
-    border-color: var(--ngx-pass-code-invalid-color);
+    border-color: var(--_invalid-color);
   }
 
   .invalid-input:focus {
     outline: none;
-    border-color: var(--ngx-pass-code-invalid-color);
-    box-shadow: 0 0 12px var(--ngx-pass-code-invalid-color);
+    border-color: var(--_invalid-color);
+    box-shadow: 0 0 12px var(--_invalid-color);
   }
 
   input::-webkit-outer-spin-button,

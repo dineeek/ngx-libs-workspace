@@ -161,12 +161,8 @@ unchanged for the text mode.
 
 ## Theming
 
-All visual properties of the slot inputs are exposed as CSS custom properties on
-the component host. Set them on `ngx-pass-code` in the stylesheet of the
-component that uses it, no `::ng-deep` needed. In a global stylesheet add a
-class to the selector, such as `ngx-pass-code.my-code`, because the tag or the
-class alone does not override the defaults. A value set on a parent element has
-no effect.
+Set these CSS custom properties on `ngx-pass-code` or on any parent, no
+`::ng-deep` needed.
 
 | Custom property                  | Default                               |
 | -------------------------------- | ------------------------------------- |
