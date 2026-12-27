@@ -18,7 +18,7 @@ dependencies.
 [![code style: prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg?style=flat-square)](https://github.com/prettier/prettier)
 
 **[Live demo](https://dineeek.github.io/ngx-libs-workspace/ngx-pass-code)** ·
-**[Stackblitz](https://stackblitz.com/edit/ngx-pass-code)** ·
+**[StackBlitz for version 1.x](https://stackblitz.com/edit/ngx-pass-code)** ·
 **[Changelog](./CHANGELOG.md)**
 
 ## Features
@@ -162,8 +162,11 @@ unchanged for the text mode.
 ## Theming
 
 All visual properties of the slot inputs are exposed as CSS custom properties on
-the component host. Override them with any CSS selector that targets
-`ngx-pass-code` — no `::ng-deep` needed.
+the component host. Set them on `ngx-pass-code` in the stylesheet of the
+component that uses it, no `::ng-deep` needed. In a global stylesheet add a
+class to the selector, such as `ngx-pass-code.my-code`, because the tag or the
+class alone does not override the defaults. A value set on a parent element has
+no effect.
 
 | Custom property                  | Default                               |
 | -------------------------------- | ------------------------------------- |
