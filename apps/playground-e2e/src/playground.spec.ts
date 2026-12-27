@@ -63,6 +63,47 @@ test('home page and every demo render without console errors', async ({
   expect(errors).toEqual([])
 })
 
+const BORDERS = [
+  ['ngx-pass-code', 'input', '--ngx-pass-code-border-color'],
+  [
+    'ngx-numeric-range-form-field',
+    '.field__control',
+    '--ngx-nrff-border-color'
+  ],
+  ['ngx-phone-form-field', '.field__control', '--ngx-pff-border-color'],
+  ['ngx-time-range-form-field', '.field__control', '--ngx-trff-border-color'],
+  ['ngx-chips-field', '.field__control', '--ngx-cf-border-color']
+]
+
+for (const [library, element, property] of BORDERS) {
+  test(`${library} takes its border color from a parent`, async ({ page }) => {
+    await page.goto(`./${library}`)
+    const border = page.locator(library).locator(element).first()
+
+    await expect(border).toBeVisible()
+
+    await page.addStyleTag({ content: `body { ${property}: rgb(255, 0, 0) }` })
+
+    await expect(border).toHaveCSS('border-top-color', 'rgb(255, 0, 0)')
+  })
+}
+
+test('phone flags take their size and corners from a parent', async ({
+  page
+}) => {
+  await page.goto('./ngx-phone-form-field')
+  const flag = page.locator('ngx-phone-flag').first()
+
+  await expect(flag).toBeVisible()
+
+  await page.addStyleTag({
+    content: 'body { --ngx-pff-flag-width: 60px; --ngx-pff-flag-radius: 5px }'
+  })
+
+  await expect(flag).toHaveCSS('width', '60px')
+  await expect(flag.locator('.flag')).toHaveCSS('border-radius', '5px')
+})
+
 test('pass code fills box by box and updates the form', async ({ page }) => {
   await page.goto('./ngx-pass-code')
   const card = demoCard(page, 'Text code')
