@@ -20,14 +20,17 @@ pasted code fills all boxes at once, and your form gets one plain value.
 
 ## Features
 
-- Paste into any box. Spaces and dashes are removed, the boxes fill from the
-  left, and the focus goes to the first empty one.
+- Paste into any box. Spaces are removed, and dashes too except in `password`
+  boxes. The boxes fill from the left, and the focus goes to the first empty
+  one.
 - The focus moves on while the user types. Left arrow, Backspace and Delete go
   back one box.
 - `text`, `number` and masked `password` boxes, with optional uppercase letters.
-- The code from an SMS on iOS, with `autocomplete="one-time-code"`.
+- `autocomplete` and `inputmode` reach every box, so iOS can suggest the code
+  from an SMS.
 - `passCodeComplete(path, length)` keeps the form invalid until every box is
-  filled.
+  filled. With `type="number"` a code that starts with 0 stays invalid, use
+  `type="text"` for those.
 - Connects to Signal Forms with `[formField]`, or to a plain signal with
   `[(value)]`.
 - Sizes, colors and font are CSS custom properties.

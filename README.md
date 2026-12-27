@@ -3,7 +3,7 @@
 # ngx-libs-workspace
 
 **Small Angular libraries for things many apps need: form fields, a session
-timeout, live time texts, and a tooltip that opens only when text is cut off. No
+timeout, live time texts, and a directive that knows when text is cut off. No
 Angular Material, no CDK.**
 
 [![ci](https://github.com/dineeek/ngx-libs-workspace/actions/workflows/ci.yml/badge.svg)](https://github.com/dineeek/ngx-libs-workspace/actions/workflows/ci.yml)
@@ -34,7 +34,7 @@ Angular Material, no CDK.**
       <a href="./libs/ngx-time-ago-pipes"><img src="./libs/ngx-time-ago-pipes/screenshots/01-feed.png" width="100%" alt="ngx-time-ago-pipes" /></a>
       <br /><b><a href="./libs/ngx-time-ago-pipes">ngx-time-ago-pipes</a></b>
       <a href="https://www.npmjs.com/package/ngx-time-ago-pipes"><img src="https://img.shields.io/npm/v/ngx-time-ago-pipes.svg?style=flat-square&label=npm" alt="npm version" /></a>
-      <br />"5 minutes ago", countdowns, durations and date ranges that update themselves, in every language of the browser.
+      <br />"5 minutes ago" and countdowns that update themselves, plus durations and date ranges, in every language of the browser.
       <br /><sub>Angular 16 and later · <a href="https://dineeek.github.io/ngx-libs-workspace/ngx-time-ago-pipes">Live demo</a> · <a href="./libs/ngx-time-ago-pipes#readme">Documentation</a></sub>
     </td>
   </tr>
@@ -92,13 +92,14 @@ Angular Material, no CDK.**
 
 ## What they have in common
 
-- You import one class or function. There is no module to register, and nothing
+- You import only what you use. There is no module to register, and nothing
   depends on Angular Material or the CDK.
 - The form fields connect to Signal Forms with `[formField]`. Your `form()`
-  schema decides what is required, read-only, disabled or invalid.
+  schema decides what is disabled or invalid, and in all fields except
+  `ngx-pass-code` also what is required or read-only.
 - Colors, sizes and fonts of the form fields are CSS custom properties. Set them
   on any parent, no `::ng-deep` needed.
-- They work with `OnPush` components and without zone.js.
+- All libraries work with `OnPush` components and without zone.js.
 - Unused code stays out of your bundle. Versions published from GitHub Actions
   have npm provenance.
 

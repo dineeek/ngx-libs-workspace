@@ -27,15 +27,15 @@ already.
 
 [ngx-ellipsis-tooltip](https://www.npmjs.com/package/ngx-ellipsis-tooltip) had
 its last release in December 2021, for Angular 11.
-[ngx-ellipsis](https://www.npmjs.com/package/ngx-ellipsis) cuts long text off,
-and this directive tells you when that happened.
+[ngx-ellipsis](https://www.npmjs.com/package/ngx-ellipsis) shortens the text
+itself. This directive leaves the text alone and tells you when CSS cuts it off.
 
 ## Features
 
 - Works for one line with an ellipsis and for text clamped to several lines.
-- Notices new text and a new layout by itself. You call nothing.
-- Measures once per frame, however many changes arrive, and outside the Angular
-  zone.
+- Notices new text and a new size of the element by itself. You call nothing.
+- Watches outside the Angular zone and measures once per frame, however many
+  changes arrive.
 - Read the signal in the template or in code, or listen to `truncatedChange`.
 - Has no tooltip and no styles of its own, so it fits Angular Material and
   everything else.
