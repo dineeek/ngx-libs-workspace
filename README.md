@@ -232,12 +232,18 @@ Publishing is fully automated for every library in this workspace:
 The first version of a new library is published by hand, without provenance:
 
 1. Build it with `pnpm nx build <lib>` and run
-   `npm publish ./dist/libs/<lib> --access public`.
-2. Create the GitHub Release `<lib>@1.0.0`. `release-please` counts the next
-   version from it. The publish workflow that starts here fails, because the
-   version is already on npm.
-3. Before you merge the release PR of the second version, allow the workflow to
-   publish. npm removes this permission when no publish succeeds within 2 days.
+   `npm publish ./dist/libs/<lib> --access public`. npm shows the version
+   `0.0.0-stage` for a few minutes before yours is live.
+2. Create the GitHub Release `<lib>@1.0.0` on the last commit that changed
+   `libs/<lib>`. `release-please` lists only the changes after that commit. If
+   the publish workflow starts here, it fails, because the version is already on
+   npm.
+3. Close the release PR that `release-please` opened before that. It repeats the
+   changes of 1.0.0.
+4. Before you merge the next release PR, sign in with `npm login` and allow the
+   workflow to publish. This permission expires when no publish succeeds within
+   2 days. In that case, delete it in the package settings on npmjs.com and run
+   the command again.
 
    ```shell
    npx -y npm@11.21.3 trust github <lib> --repo dineeek/ngx-libs-workspace --file publish-<lib>.yml --allow-publish
