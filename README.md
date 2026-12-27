@@ -2,9 +2,9 @@
 
 # ngx-libs-workspace
 
-**A small family of Angular libraries: form controls built on Signal Forms, a
-tooltip directive, a session timeout and time pipes. Free of Angular Material,
-CDK and `ControlValueAccessor`.**
+**Small Angular libraries for things many apps need: form fields, a session
+timeout, live time texts, and a tooltip that opens only when text is cut off. No
+Angular Material, no CDK.**
 
 [![ci](https://github.com/dineeek/ngx-libs-workspace/actions/workflows/ci.yml/badge.svg)](https://github.com/dineeek/ngx-libs-workspace/actions/workflows/ci.yml)
 [![deploy playground](https://github.com/dineeek/ngx-libs-workspace/actions/workflows/deploy-playground.yml/badge.svg)](https://github.com/dineeek/ngx-libs-workspace/actions/workflows/deploy-playground.yml)
@@ -21,39 +21,89 @@ CDK and `ControlValueAccessor`.**
 
 ## The libraries
 
-| Library                                                                                                                                                                                                                                                                                                                                    | What it is                                                                                                                         | npm                                                                                                                                                                                                                                                                                                                       | Demo                                                                                  |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| [**ngx-pass-code**](./libs/ngx-pass-code)<br/><sub>OTP / pass-code input — one box per character, with paste-anywhere, autofocus/autoblur, and `text` / `number` / `password` modes.</sub>                                                                                                                                                 | <img src="./libs/ngx-pass-code/screenshots/02-text-filled.png" width="220" alt="ngx-pass-code preview" />                          | [![npm](https://img.shields.io/npm/v/ngx-pass-code.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-pass-code) [![dl](https://img.shields.io/npm/dw/ngx-pass-code.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-pass-code)                                                             | [try it ↗](https://dineeek.github.io/ngx-libs-workspace/ngx-pass-code)                |
-| [**ngx-numeric-range-form-field**](./libs/ngx-numeric-range-form-field)<br/><sub>Composite numeric range — two number inputs, one value. Four composable validators for order, bounds, completeness and span.</sub>                                                                                                                        | <img src="./libs/ngx-numeric-range-form-field/screenshots/02-filled.png" width="220" alt="ngx-numeric-range-form-field preview" /> | [![npm](https://img.shields.io/npm/v/ngx-numeric-range-form-field.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-numeric-range-form-field) [![dl](https://img.shields.io/npm/dw/ngx-numeric-range-form-field.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-numeric-range-form-field) | [try it ↗](https://dineeek.github.io/ngx-libs-workspace/ngx-numeric-range-form-field) |
-| [**ngx-phone-form-field**](./libs/ngx-phone-form-field)<br/><sub>International phone field — country picker with flags + national-number input as a single E.164 string. Powered by `libphonenumber-js/max`.</sub>                                                                                                                         | <img src="./libs/ngx-phone-form-field/screenshots/02-filled.png" width="220" alt="ngx-phone-form-field preview" />                 | [![npm](https://img.shields.io/npm/v/ngx-phone-form-field.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-phone-form-field) [![dl](https://img.shields.io/npm/dw/ngx-phone-form-field.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-phone-form-field)                                 | [try it ↗](https://dineeek.github.io/ngx-libs-workspace/ngx-phone-form-field)         |
-| [**ngx-time-range-form-field**](./libs/ngx-time-range-form-field)<br/><sub>Composite time range — two `<input type="time">` fields, one value. Four composable validators for order, bounds, completeness and span; mixed `HH:mm` / `HH:mm:ss` precision normalised before comparison.</sub>                                               | <img src="./libs/ngx-time-range-form-field/screenshots/02-filled.png" width="220" alt="ngx-time-range-form-field preview" />       | [![npm](https://img.shields.io/npm/v/ngx-time-range-form-field.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-time-range-form-field) [![dl](https://img.shields.io/npm/dw/ngx-time-range-form-field.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-time-range-form-field)             | [try it ↗](https://dineeek.github.io/ngx-libs-workspace/ngx-time-range-form-field)    |
-| [**ngx-overflow-tooltip**](./libs/ngx-overflow-tooltip)<br/><sub>Headless directive — flags whether a host element's text is ellipsized via `ResizeObserver` + `MutationObserver`, exposes an `isTruncated` signal so any tooltip surface (Material, custom popover, plain `title`) only fires when the content is actually clipped.</sub> | <img src="./libs/ngx-overflow-tooltip/screenshots/02-multi-line.png" width="220" alt="ngx-overflow-tooltip preview" />             | [![npm](https://img.shields.io/npm/v/ngx-overflow-tooltip.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-overflow-tooltip) [![dl](https://img.shields.io/npm/dw/ngx-overflow-tooltip.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-overflow-tooltip)                                 | [try it ↗](https://dineeek.github.io/ngx-libs-workspace/ngx-overflow-tooltip)         |
-| [**ngx-chips-field**](./libs/ngx-chips-field)<br/><sub>Chips / tags input — type, press Enter or comma, or paste a list; the value is a `string[]`. Works with Signal Forms, Reactive Forms and `ngModel` on Angular 22, from 22.3 on.</sub>                                                                                               | <img src="./libs/ngx-chips-field/screenshots/02-filled.png" width="220" alt="ngx-chips-field preview" />                           | [![npm](https://img.shields.io/npm/v/ngx-chips-field.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-chips-field) [![dl](https://img.shields.io/npm/dw/ngx-chips-field.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-chips-field)                                                     | [try it ↗](https://dineeek.github.io/ngx-libs-workspace/ngx-chips-field)              |
-| [**ngx-session-timeout**](./libs/ngx-session-timeout)<br/><sub>Idle detection and session timeout. Warning countdown, sign-out in all tabs, keepalive, correct after reload and sleep. Signals only, bring your own dialog.</sub>                                                                                                          | <img src="./libs/ngx-session-timeout/screenshots/01-warning.png" width="220" alt="ngx-session-timeout preview" />                  | [![npm](https://img.shields.io/npm/v/ngx-session-timeout.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-session-timeout) [![dl](https://img.shields.io/npm/dw/ngx-session-timeout.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-session-timeout)                                     | [try it ↗](https://dineeek.github.io/ngx-libs-workspace/ngx-session-timeout)          |
-| [**ngx-time-ago-pipes**](./libs/ngx-time-ago-pipes)<br/><sub>Pipes for time ago, countdowns, durations, date ranges and time zones. Live texts in every language of the browser, without a date library, for Angular 16 and later.</sub>                                                                                                   | <img src="./libs/ngx-time-ago-pipes/screenshots/01-feed.png" width="220" alt="ngx-time-ago-pipes preview" />                       | [![npm](https://img.shields.io/npm/v/ngx-time-ago-pipes.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-time-ago-pipes) [![dl](https://img.shields.io/npm/dw/ngx-time-ago-pipes.svg?style=flat-square&label=)](https://www.npmjs.com/package/ngx-time-ago-pipes)                                         | [try it ↗](https://dineeek.github.io/ngx-libs-workspace/ngx-time-ago-pipes)           |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="./libs/ngx-session-timeout"><img src="./libs/ngx-session-timeout/screenshots/01-warning.png" width="100%" alt="ngx-session-timeout" /></a>
+      <br /><b><a href="./libs/ngx-session-timeout">ngx-session-timeout</a></b>
+      <a href="https://www.npmjs.com/package/ngx-session-timeout"><img src="https://img.shields.io/npm/v/ngx-session-timeout.svg?style=flat-square&label=npm" alt="npm version" /></a>
+      <br />Warns with a countdown and signs out in all tabs at once. Keeps the server session alive while somebody works.
+      <br /><sub>Angular 21 and 22 · <a href="https://dineeek.github.io/ngx-libs-workspace/ngx-session-timeout">Live demo</a> · <a href="./libs/ngx-session-timeout#readme">Documentation</a></sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="./libs/ngx-time-ago-pipes"><img src="./libs/ngx-time-ago-pipes/screenshots/01-feed.png" width="100%" alt="ngx-time-ago-pipes" /></a>
+      <br /><b><a href="./libs/ngx-time-ago-pipes">ngx-time-ago-pipes</a></b>
+      <a href="https://www.npmjs.com/package/ngx-time-ago-pipes"><img src="https://img.shields.io/npm/v/ngx-time-ago-pipes.svg?style=flat-square&label=npm" alt="npm version" /></a>
+      <br />"5 minutes ago", countdowns, durations and date ranges that update themselves, in every language of the browser.
+      <br /><sub>Angular 16 and later · <a href="https://dineeek.github.io/ngx-libs-workspace/ngx-time-ago-pipes">Live demo</a> · <a href="./libs/ngx-time-ago-pipes#readme">Documentation</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="./libs/ngx-phone-form-field"><img src="./libs/ngx-phone-form-field/screenshots/02-filled.png" width="100%" alt="ngx-phone-form-field" /></a>
+      <br /><b><a href="./libs/ngx-phone-form-field">ngx-phone-form-field</a></b>
+      <a href="https://www.npmjs.com/package/ngx-phone-form-field"><img src="https://img.shields.io/npm/v/ngx-phone-form-field.svg?style=flat-square&label=npm" alt="npm version" /></a>
+      <br />Country picker with flags, formatting while typing, and one E.164 string as the value.
+      <br /><sub>Angular 21 and 22 · <a href="https://dineeek.github.io/ngx-libs-workspace/ngx-phone-form-field">Live demo</a> · <a href="./libs/ngx-phone-form-field#readme">Documentation</a></sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="./libs/ngx-chips-field"><img src="./libs/ngx-chips-field/screenshots/02-filled.png" width="100%" alt="ngx-chips-field" /></a>
+      <br /><b><a href="./libs/ngx-chips-field">ngx-chips-field</a></b>
+      <a href="https://www.npmjs.com/package/ngx-chips-field"><img src="https://img.shields.io/npm/v/ngx-chips-field.svg?style=flat-square&label=npm" alt="npm version" /></a>
+      <br />Tags input. Enter, comma or a pasted list adds chips. For Signal Forms, Reactive Forms and <code>ngModel</code>.
+      <br /><sub>Angular 22, from 22.3 on · <a href="https://dineeek.github.io/ngx-libs-workspace/ngx-chips-field">Live demo</a> · <a href="./libs/ngx-chips-field#readme">Documentation</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="./libs/ngx-pass-code"><img src="./libs/ngx-pass-code/screenshots/02-text-filled.png" width="100%" alt="ngx-pass-code" /></a>
+      <br /><b><a href="./libs/ngx-pass-code">ngx-pass-code</a></b>
+      <a href="https://www.npmjs.com/package/ngx-pass-code"><img src="https://img.shields.io/npm/v/ngx-pass-code.svg?style=flat-square&label=npm" alt="npm version" /></a>
+      <br />One-time code and PIN input. One box per character, a pasted code fills all boxes.
+      <br /><sub>Angular 21 and 22 · <a href="https://dineeek.github.io/ngx-libs-workspace/ngx-pass-code">Live demo</a> · <a href="./libs/ngx-pass-code#readme">Documentation</a></sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="./libs/ngx-numeric-range-form-field"><img src="./libs/ngx-numeric-range-form-field/screenshots/02-filled.png" width="100%" alt="ngx-numeric-range-form-field" /></a>
+      <br /><b><a href="./libs/ngx-numeric-range-form-field">ngx-numeric-range-form-field</a></b>
+      <a href="https://www.npmjs.com/package/ngx-numeric-range-form-field"><img src="https://img.shields.io/npm/v/ngx-numeric-range-form-field.svg?style=flat-square&label=npm" alt="npm version" /></a>
+      <br />Minimum and maximum as one form field, with validators for order, limits and width.
+      <br /><sub>Angular 21 and 22 · <a href="https://dineeek.github.io/ngx-libs-workspace/ngx-numeric-range-form-field">Live demo</a> · <a href="./libs/ngx-numeric-range-form-field#readme">Documentation</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="./libs/ngx-time-range-form-field"><img src="./libs/ngx-time-range-form-field/screenshots/02-filled.png" width="100%" alt="ngx-time-range-form-field" /></a>
+      <br /><b><a href="./libs/ngx-time-range-form-field">ngx-time-range-form-field</a></b>
+      <a href="https://www.npmjs.com/package/ngx-time-range-form-field"><img src="https://img.shields.io/npm/v/ngx-time-range-form-field.svg?style=flat-square&label=npm" alt="npm version" /></a>
+      <br />Start and end time as one form field. Plain <code>HH:mm</code> text, no date library.
+      <br /><sub>Angular 21 and 22 · <a href="https://dineeek.github.io/ngx-libs-workspace/ngx-time-range-form-field">Live demo</a> · <a href="./libs/ngx-time-range-form-field#readme">Documentation</a></sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="./libs/ngx-overflow-tooltip"><img src="./libs/ngx-overflow-tooltip/screenshots/02-multi-line.png" width="100%" alt="ngx-overflow-tooltip" /></a>
+      <br /><b><a href="./libs/ngx-overflow-tooltip">ngx-overflow-tooltip</a></b>
+      <a href="https://www.npmjs.com/package/ngx-overflow-tooltip"><img src="https://img.shields.io/npm/v/ngx-overflow-tooltip.svg?style=flat-square&label=npm" alt="npm version" /></a>
+      <br />A signal that says when text is cut off, for any tooltip or a "Read more" button.
+      <br /><sub>Angular 21 and 22 · <a href="https://dineeek.github.io/ngx-libs-workspace/ngx-overflow-tooltip">Live demo</a> · <a href="./libs/ngx-overflow-tooltip#readme">Documentation</a></sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## What every lib in here gives you
+## What they have in common
 
-- Standalone — no module to register, no peer dep on Angular Material, CDK or
-  any third-party runtime.
-- Signal-based inputs end-to-end. Form-field libs implement `FormValueControl`
-  and plug into a parent `form()` schema via `[formField]`;
-  `ngx-overflow-tooltip` and `ngx-session-timeout` expose their state as public
-  signals.
-- Form-field libs ship outlined styling reskinnable via CSS custom properties —
-  no `::ng-deep`, no global CSS leaks. Schema-driven validation (`required`,
-  `readonly`, `disabled`, `validate`, …) is owned by the consumer's `form()`
-  definition.
-- OnPush change detection, zoneless-friendly setup.
-- Tree-shakable (`sideEffects: false`). Versions published from GitHub Actions
+- You import one class or function. There is no module to register, and nothing
+  depends on Angular Material or the CDK.
+- The form fields connect to Signal Forms with `[formField]`. Your `form()`
+  schema decides what is required, read-only, disabled or invalid.
+- Colors, sizes and fonts of the form fields are CSS custom properties. Set them
+  on any parent, no `::ng-deep` needed.
+- They work with `OnPush` components and without zone.js.
+- Unused code stays out of your bundle. Versions published from GitHub Actions
   have npm provenance.
 
-> The libraries support Angular 21 and 22. `ngx-chips-field` needs Angular 22
-> from 22.3 on, and `ngx-time-ago-pipes` works from Angular 16 on. On Angular
-> 21, `@angular/forms/signals` is still marked `@experimental`. It is public API
-> from Angular 22.
+> On Angular 21, `@angular/forms/signals` is still marked `@experimental`. It is
+> public API from Angular 22.
 
 ---
 
