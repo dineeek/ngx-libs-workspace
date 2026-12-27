@@ -248,18 +248,14 @@ reset button announcement with `resetLabel`.
 ## Styling
 
 The component ships a minimal outlined field. To restyle it, set these custom
-properties on `ngx-numeric-range-form-field` in the stylesheet of the component
-that uses it:
+properties on the component or on any parent, for example once for the whole
+app:
 
 ```css
-ngx-numeric-range-form-field {
+:root {
   --ngx-nrff-focus-color: #00796b;
 }
 ```
-
-In a global stylesheet add a class to the selector, such as
-`ngx-numeric-range-form-field.my-field`, because the tag or the class alone does
-not override the defaults. A value set on a parent element has no effect.
 
 | Property                        | Default               |
 | ------------------------------- | --------------------- |
