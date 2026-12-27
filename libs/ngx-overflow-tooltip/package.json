@@ -18,7 +18,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/dineeek/ngx-libs-workspace"
+    "url": "https://github.com/dineeek/ngx-libs-workspace",
+    "directory": "libs/ngx-overflow-tooltip"
   },
   "description": "Angular standalone directive that detects when an element's text is ellipsized — exposes a reactive isTruncated signal so a tooltip (Material or anything else) only shows when the content actually overflows.",
   "keywords": [
