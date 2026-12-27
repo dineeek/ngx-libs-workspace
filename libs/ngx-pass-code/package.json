@@ -5,8 +5,7 @@
   "peerDependencies": {
     "@angular/common": ">=21.0.0 <23.0.0",
     "@angular/core": ">=21.0.0 <23.0.0",
-    "@angular/forms": ">=21.0.0 <23.0.0",
-    "rxjs": "^7.8.0"
+    "@angular/forms": ">=21.0.0 <23.0.0"
   },
   "dependencies": {
     "tslib": "^2.3.0"
@@ -23,7 +22,7 @@
     "url": "https://github.com/dineeek/ngx-libs-workspace",
     "directory": "libs/ngx-pass-code"
   },
-  "description": "Angular password/code input boxes",
+  "description": "Angular one-time code and PIN input for Signal Forms. One box per character, paste fills all boxes, no Material, no CDK.",
   "keywords": [
     "ng",
     "angular",
