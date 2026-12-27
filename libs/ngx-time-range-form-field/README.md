@@ -1,11 +1,10 @@
 # ngx-time-range-form-field
 
-A reactive Angular custom form control for a composite **time range** — two
-`<input type="time">` fields (start, end) exposed as a single value. Built on
-**Angular Signal Forms** (`FormValueControl`) with no `ControlValueAccessor`, no
-Angular Material, no third-party runtime dependencies.
+A start and an end time that work as one form field, for Angular 21 and 22. The
+value is `{ start: '09:00', end: '17:00' }`, plain text from the native time
+inputs, so no date library and no time zone gets in the way.
 
-![ngx-time-range-form-field](./screenshots/02-filled.png)
+![A time range turns invalid when the end is before the start, then valid again, and the reset button clears both sides](./screenshots/00-demo.gif)
 
 <p align="start">
     <a href="https://www.npmjs.com/package/ngx-time-range-form-field"><img alt="weekly downloads from npm" src="https://img.shields.io/npm/dw/ngx-time-range-form-field.svg?style=flat-square"></a>
@@ -22,24 +21,18 @@ Angular Material, no third-party runtime dependencies.
 
 ## Features
 
-- Two-input composite time range rendered as one field
-- Plug & play with Angular **Signal Forms** via `FormValueControl`
-  (`[formField]`)
-- Ships four composable validator helpers — `timeRangeOrderValid`,
-  `timeRangeBounds`, `timeRangeBothFilled`, `timeRangeWidth`
-- Mixed-precision (`HH:mm` ↔ `HH:mm:ss`) values compare safely; `09:00` matches
-  `09:00:00`
-- Typed `TimeRangeErrorKind` contract for error-key matching
-- Schema-driven validation (`required`, `readonly`, `disabled`, `validate`, …)
-  owned by the consumer's `form()` definition
-- Accessible by default — visible label wires to the group via
-  `aria-labelledby`; per-input announcements compose `<group> <side>`
-- Native time-input attributes pass-through (`step`, `autocomplete`, per-side
-  `name` / `min` / `max`)
-- Custom outlined field styling — reskin via CSS custom properties without
-  `::ng-deep`
-- Tree-shakable (`sideEffects: false`)
-- Zero runtime dependencies — no Angular Material, no CDK
+- Validators for the four usual rules: the order of both sides, opening hours as
+  limits, both sides filled, and how long the range may be in minutes.
+- `09:00` and `09:00:00` count as the same time.
+- Typed error kinds, so you can show your own text for each rule.
+- One side can be read-only while the other one stays editable.
+- A screen reader hears the label with each side, for example "Working hours
+  Start".
+- `step`, `min`, `max`, `name` and `autocomplete` reach the native inputs.
+- Connects to Signal Forms with `[formField]`, or to a plain signal with
+  `[(value)]`.
+- Colors, sizes and font are CSS custom properties, no `::ng-deep`.
+- Needs only Angular. No Angular Material, no CDK.
 
 > On Angular 21, `@angular/forms/signals` is still marked `@experimental`. It is
 > public API from Angular 22.

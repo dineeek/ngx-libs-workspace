@@ -1,12 +1,10 @@
 # ngx-overflow-tooltip
 
-A reactive Angular standalone directive that detects when a host element's text
-is **ellipsized / truncated** and exposes a typed `isTruncated` signal — so a
-tooltip, "Read more" button, or any other reveal affordance only shows when the
-visible content is actually clipped. Built for Angular 21 and 22 / signals /
-zoneless. No `@angular/material` peer dependency.
+Show a tooltip only when the text is cut off. This directive for Angular 21 and
+22 watches an element and gives you one signal, `isTruncated()`, for any
+tooltip, a plain `title` or a "Read more" button.
 
-![ngx-overflow-tooltip](./screenshots/02-multi-line.png)
+![The badge changes from fits to truncated while the text grows, and back when the row gets wider](./screenshots/00-demo.gif)
 
 <p align="start">
     <a href="https://www.npmjs.com/package/ngx-overflow-tooltip"><img alt="weekly downloads from npm" src="https://img.shields.io/npm/dw/ngx-overflow-tooltip.svg?style=flat-square"></a>
@@ -23,35 +21,26 @@ zoneless. No `@angular/material` peer dependency.
 
 ## Why this exists
 
-`MatTooltip` (and most other tooltip surfaces) doesn't know whether its host
-element's text is actually clipped. So a common UI papercut: tooltips fire on
-every list row, even the short ones whose text fits comfortably. This directive
-plugs that gap.
+`MatTooltip` does not know whether the text of its element is cut off. In a list
+it opens on every row, also on the short ones where the user can read everything
+already.
 
-The closest existing Angular package
-([ngx-ellipsis-tooltip](https://www.npmjs.com/package/ngx-ellipsis-tooltip)) had
-its last release in December 2021, for Angular 11. The closely-named
-[ngx-ellipsis](https://www.npmjs.com/package/ngx-ellipsis) does the opposite job
-— it _forces_ multi-line truncation rather than _detecting_ it.
+[ngx-ellipsis-tooltip](https://www.npmjs.com/package/ngx-ellipsis-tooltip) had
+its last release in December 2021, for Angular 11.
+[ngx-ellipsis](https://www.npmjs.com/package/ngx-ellipsis) cuts long text off,
+and this directive tells you when that happened.
 
 ## Features
 
-- Standalone directive — no module to register, no peer dep on
-  `@angular/material` or any third party
-- Reactive `isTruncated` signal output — read it from a template via the
-  `exportAs` ref, or from code
-- Three modes — `auto` (default, both axes), `single` (horizontal only), `multi`
-  (vertical only); the bare attribute defaults to `auto`
-- Re-measures via `ResizeObserver` on layout changes **and** `MutationObserver`
-  on content changes — handles dynamic text and hot-swapped DOM children
-- rAF-coalesced — back-to-back observer callbacks collapse into a single
-  measurement pass
-- Runs measurements outside the Angular zone; only the signal flip re-enters
-  when the value actually changes
-- SSR-safe — measures only in the browser, and only when `ResizeObserver` exists
-- Works with zoneless Angular (`provideZonelessChangeDetection`)
-- `truncatedChange` output for code-side consumers
-- Tree-shakable (`sideEffects: false`)
+- Works for one line with an ellipsis and for text clamped to several lines.
+- Notices new text and a new layout by itself. You call nothing.
+- Measures once per frame, however many changes arrive, and outside the Angular
+  zone.
+- Read the signal in the template or in code, or listen to `truncatedChange`.
+- Has no tooltip and no styles of its own, so it fits Angular Material and
+  everything else.
+- Works with server rendering, with zone.js and without it.
+- Needs only Angular.
 
 ## At a glance
 

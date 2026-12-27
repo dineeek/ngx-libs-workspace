@@ -1,12 +1,9 @@
 # ngx-pass-code
 
-A reactive Angular custom form control for **OTP / pass-code** input — one box
-per character, with validation, autofocus, autoblur and paste-anywhere support.
-Built on **Angular Signal Forms** (`FormValueControl`) with no
-`ControlValueAccessor`, no Angular Material, no third-party runtime
-dependencies.
+One-time code and PIN input for Angular 21 and 22. One box per character, a
+pasted code fills all boxes at once, and your form gets one plain value.
 
-![ngx-pass-code](https://github.com/dineeek/ngx-libs-workspace/blob/main/libs/ngx-pass-code/screenshots/02-text-filled.png)
+![Typing a code box by box, then pasting another one, while the form value updates](./screenshots/00-demo.gif)
 
 <p align="start">
     <a href="https://www.npmjs.com/package/ngx-pass-code"><img alt="weekly downloads from npm" src="https://img.shields.io/npm/dw/ngx-pass-code.svg?style=flat-square"></a>
@@ -23,31 +20,28 @@ dependencies.
 
 ## Features
 
-- One input box per character
-- Plug & play with Angular **Signal Forms** via `FormValueControl`
-  (`[formField]`)
-- Ships `passCodeComplete(path, length)` — opinionated exact-length validator
-  composable into any `form()` schema
-- Schema-driven validation (`required`, `pattern`, `validate`, …) owned by the
-  consumer's `form()`
-- Keyboard navigation: auto next/previous, backspace, arrow keys
-- Paste anywhere — fills left-to-right, sanitizes per `type`, truncates to
-  `length`, focuses the first empty slot (or blurs when `autoblur`)
-- Autofocus the first input, autoblur the last input on completion
-- Three input modes: `text`, `number`, `password` (masked)
-- Standalone component — no NgModule required in consumer apps
-- Tree-shakable (`sideEffects: false`)
-- Zero runtime dependencies
+- Paste into any box. Spaces and dashes are removed, the boxes fill from the
+  left, and the focus goes to the first empty one.
+- The focus moves on while the user types. Left arrow, Backspace and Delete go
+  back one box.
+- `text`, `number` and masked `password` boxes, with optional uppercase letters.
+- The code from an SMS on iOS, with `autocomplete="one-time-code"`.
+- `passCodeComplete(path, length)` keeps the form invalid until every box is
+  filled.
+- Connects to Signal Forms with `[formField]`, or to a plain signal with
+  `[(value)]`.
+- Sizes, colors and font are CSS custom properties.
+- Needs only Angular. No Angular Material, no CDK.
 
 > On Angular 21, `@angular/forms/signals` is still marked `@experimental`. It is
 > public API from Angular 22.
 
 ## At a glance
 
-|                                                                                                                                           |                                                                                                                                               |
-| ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Empty (autofocused)**<br/>![empty](https://github.com/dineeek/ngx-libs-workspace/blob/main/libs/ngx-pass-code/screenshots/01-empty.png) | **Text code**<br/>![text](https://github.com/dineeek/ngx-libs-workspace/blob/main/libs/ngx-pass-code/screenshots/02-text-filled.png)          |
-| **Number PIN**<br/>![number](https://github.com/dineeek/ngx-libs-workspace/blob/main/libs/ngx-pass-code/screenshots/03-number.png)        | **Password (masked)**<br/>![password](https://github.com/dineeek/ngx-libs-workspace/blob/main/libs/ngx-pass-code/screenshots/04-password.png) |
+|                                                                  |                                                                      |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------- |
+| **Empty (autofocused)**<br/>![empty](./screenshots/01-empty.png) | **Text code**<br/>![text](./screenshots/02-text-filled.png)          |
+| **Number PIN**<br/>![number](./screenshots/03-number.png)        | **Password (masked)**<br/>![password](./screenshots/04-password.png) |
 
 ## Install
 
@@ -63,7 +57,7 @@ npm install ngx-pass-code
 | `2.x`           | `>=21 <23` | Signal Forms (`FormValueControl`)       |
 
 Peer dependencies for `2.x`: `@angular/common`, `@angular/core`,
-`@angular/forms` `>=21.0.0 <23.0.0`, `rxjs ^7.8.0`.
+`@angular/forms` `>=21.0.0 <23.0.0`.
 
 ## Usage
 
@@ -197,7 +191,7 @@ ships `passCodeComplete(path, length)` for the common "every slot must be
 filled" rule — Signal Forms' `required` only checks non-nullish, so a partially
 filled control would otherwise report `Valid`.
 
-![incomplete state](https://github.com/dineeek/ngx-libs-workspace/blob/main/libs/ngx-pass-code/screenshots/05-incomplete.png)
+![incomplete state](./screenshots/05-incomplete.png)
 
 ```typescript
 import { passCodeComplete } from 'ngx-pass-code'
