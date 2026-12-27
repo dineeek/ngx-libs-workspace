@@ -20,7 +20,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/dineeek/ngx-libs-workspace"
+    "url": "https://github.com/dineeek/ngx-libs-workspace",
+    "directory": "libs/ngx-pass-code"
   },
   "description": "Angular password/code input boxes",
   "keywords": [

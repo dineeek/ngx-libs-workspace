@@ -19,7 +19,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/dineeek/ngx-libs-workspace"
+    "url": "https://github.com/dineeek/ngx-libs-workspace",
+    "directory": "libs/ngx-time-range-form-field"
   },
   "description": "Angular Signal Forms time range input — two <input type=\"time\"> fields, one composite value, custom-styled and theme-friendly.",
   "keywords": [
