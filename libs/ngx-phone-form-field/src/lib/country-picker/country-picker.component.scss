@@ -10,10 +10,10 @@
   gap: 6px;
   padding: 0 6px 0 2px;
   margin: -4px 0;
-  height: calc(var(--ngx-pff-font-size) * 1.6 + 8px);
+  height: calc(var(--_font-size) * 1.6 + 8px);
   background: transparent;
   border: 0;
-  border-right: 1px solid var(--ngx-pff-border-color);
+  border-right: 1px solid var(--_border-color);
   color: inherit;
   font: inherit;
   cursor: pointer;
@@ -29,7 +29,7 @@
 
 .picker__trigger:focus-visible {
   background: rgba(0, 0, 0, 0.05);
-  outline: 2px solid var(--ngx-pff-focus-color);
+  outline: 2px solid var(--_focus-color);
   outline-offset: -2px;
   border-radius: 4px;
 }
@@ -43,17 +43,17 @@
   font-feature-settings: 'tnum' 1;
   font-size: 0.95em;
   white-space: nowrap;
-  color: var(--ngx-pff-text-color);
+  color: var(--_text-color);
 }
 
 .picker__dial--placeholder {
-  color: var(--ngx-pff-placeholder-color);
+  color: var(--_placeholder-color);
 }
 
 .picker__caret {
   display: inline-flex;
   align-items: center;
-  color: var(--ngx-pff-label-color);
+  color: var(--_label-color);
   transition: transform 0.15s ease;
 }
 
@@ -67,13 +67,13 @@
   top: calc(100% + 6px);
   left: 0;
   width: max(280px, 100%);
-  max-height: var(--ngx-pff-popover-max-height);
+  max-height: var(--_popover-max-height);
   display: flex;
   flex-direction: column;
-  background: var(--ngx-pff-popover-background);
-  border: 1px solid var(--ngx-pff-border-color);
-  border-radius: var(--ngx-pff-radius);
-  box-shadow: var(--ngx-pff-popover-shadow);
+  background: var(--_popover-background);
+  border: 1px solid var(--_border-color);
+  border-radius: var(--_radius);
+  box-shadow: var(--_popover-shadow);
   overflow: hidden;
 }
 
@@ -81,7 +81,7 @@
   flex: none;
   padding: 10px 12px;
   border: 0;
-  border-bottom: 1px solid var(--ngx-pff-border-color);
+  border-bottom: 1px solid var(--_border-color);
   background: transparent;
   font: inherit;
   color: inherit;
@@ -89,7 +89,7 @@
 }
 
 .picker__search:focus {
-  border-bottom-color: var(--ngx-pff-focus-color);
+  border-bottom-color: var(--_focus-color);
 }
 
 .picker__list {
@@ -107,11 +107,11 @@
   padding: 7px 12px;
   cursor: pointer;
   font-size: 0.95em;
-  color: var(--ngx-pff-text-color);
+  color: var(--_text-color);
 }
 
 .picker__option--active {
-  background: color-mix(in srgb, var(--ngx-pff-focus-color) 10%, transparent);
+  background: color-mix(in srgb, var(--_focus-color) 10%, transparent);
 }
 
 .picker__option--selected {
@@ -121,12 +121,8 @@
 .picker__option--selected::after {
   content: '✓';
   margin-left: auto;
-  color: var(--ngx-pff-focus-color);
+  color: var(--_focus-color);
   font-weight: 700;
-}
-
-.picker__option ngx-phone-flag {
-  --ngx-pff-flag-width: 1.4em;
 }
 
 .picker__name {
@@ -138,20 +134,16 @@
 
 .picker__option-dial {
   flex: none;
-  color: var(--ngx-pff-label-color);
+  color: var(--_label-color);
   font-feature-settings: 'tnum' 1;
 }
 
 .picker__option--selected .picker__option-dial {
-  color: var(--ngx-pff-text-color);
+  color: var(--_text-color);
 }
 
 .picker__empty {
   padding: 12px 14px;
   font-size: 0.9em;
-  color: var(--ngx-pff-placeholder-color);
-}
-
-.picker__trigger ngx-phone-flag {
-  --ngx-pff-flag-width: 1.4em;
+  color: var(--_placeholder-color);
 }
