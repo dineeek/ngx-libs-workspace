@@ -6,6 +6,14 @@ project adheres to [Semantic Versioning](https://semver.org/). Starting with
 [release-please](https://github.com/googleapis/release-please) from
 [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [5.2.1](https://github.com/dineeek/ngx-libs-workspace/compare/ngx-numeric-range-form-field@5.2.0...ngx-numeric-range-form-field@5.2.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* add library folder to repository field ([9c1e92e](https://github.com/dineeek/ngx-libs-workspace/commit/9c1e92e1228e583531a1970c6faa72064c49a154))
+* **ngx-numeric-range-form-field:** take styling properties from parent elements ([c501b4b](https://github.com/dineeek/ngx-libs-workspace/commit/c501b4b1e448a88bc10548bfc0169d6646f7caa0))
+
 ## [5.2.0](https://github.com/dineeek/ngx-libs-workspace/compare/ngx-numeric-range-form-field@5.1.0...ngx-numeric-range-form-field@5.2.0) (2026-12-17)
 
 
