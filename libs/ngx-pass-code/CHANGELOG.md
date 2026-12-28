@@ -6,6 +6,15 @@ are generated automatically by
 [release-please](https://github.com/googleapis/release-please) from
 [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [2.2.1](https://github.com/dineeek/ngx-libs-workspace/compare/ngx-pass-code@2.2.0...ngx-pass-code@2.2.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* add library folder to repository field ([9c1e92e](https://github.com/dineeek/ngx-libs-workspace/commit/9c1e92e1228e583531a1970c6faa72064c49a154))
+* **ngx-pass-code:** remove unused rxjs peer dependency ([9ffb8ac](https://github.com/dineeek/ngx-libs-workspace/commit/9ffb8aceb8bc803401876a5bd822a2d179a9f672))
+* **ngx-pass-code:** take styling properties from parent elements ([a47f401](https://github.com/dineeek/ngx-libs-workspace/commit/a47f40125d95d00a01ed8858f6075ed731499681))
+
 ## [2.2.0](https://github.com/dineeek/ngx-libs-workspace/compare/ngx-pass-code@2.1.0...ngx-pass-code@2.2.0) (2026-12-17)
 
 
