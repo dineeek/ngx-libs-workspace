@@ -41,7 +41,6 @@ jobs:
       - name: Publish to npm
         working-directory: dist/libs/ngx-overflow-tooltip
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           DRY_RUN_FLAG:
             ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run ==
             true && '--dry-run' || '' }}
