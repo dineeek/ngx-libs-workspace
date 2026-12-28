@@ -6,6 +6,15 @@ entries are generated automatically by
 [release-please](https://github.com/googleapis/release-please) from
 [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [1.2.1](https://github.com/dineeek/ngx-libs-workspace/compare/ngx-phone-form-field@1.2.0...ngx-phone-form-field@1.2.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* add library folder to repository field ([9c1e92e](https://github.com/dineeek/ngx-libs-workspace/commit/9c1e92e1228e583531a1970c6faa72064c49a154))
+* **ngx-phone-form-field:** declare platform-browser peer dependency ([fd2f2d1](https://github.com/dineeek/ngx-libs-workspace/commit/fd2f2d158639c35875908d5e70949a00c184034e))
+* **ngx-phone-form-field:** take styling properties from parent elements ([d32092b](https://github.com/dineeek/ngx-libs-workspace/commit/d32092bb339291eee099c1cbfa35550bbf67dfb2))
+
 ## [1.2.0](https://github.com/dineeek/ngx-libs-workspace/compare/ngx-phone-form-field@1.1.0...ngx-phone-form-field@1.2.0) (2026-12-17)
 
 
