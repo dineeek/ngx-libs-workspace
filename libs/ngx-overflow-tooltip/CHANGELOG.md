@@ -5,6 +5,13 @@ adheres to [Semantic Versioning](https://semver.org/). Entries are generated
 automatically by [release-please](https://github.com/googleapis/release-please)
 from [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [1.1.1](https://github.com/dineeek/ngx-libs-workspace/compare/ngx-overflow-tooltip@1.1.0...ngx-overflow-tooltip@1.1.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* add library folder to repository field ([9c1e92e](https://github.com/dineeek/ngx-libs-workspace/commit/9c1e92e1228e583531a1970c6faa72064c49a154))
+
 ## [1.1.0](https://github.com/dineeek/ngx-libs-workspace/compare/ngx-overflow-tooltip@1.0.0...ngx-overflow-tooltip@1.1.0) (2026-12-17)
 
 
