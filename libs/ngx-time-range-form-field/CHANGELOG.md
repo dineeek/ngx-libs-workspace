@@ -6,6 +6,14 @@ generated automatically by
 [release-please](https://github.com/googleapis/release-please) from
 [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [1.1.1](https://github.com/dineeek/ngx-libs-workspace/compare/ngx-time-range-form-field@1.1.0...ngx-time-range-form-field@1.1.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* add library folder to repository field ([9c1e92e](https://github.com/dineeek/ngx-libs-workspace/commit/9c1e92e1228e583531a1970c6faa72064c49a154))
+* **ngx-time-range-form-field:** take styling properties from parent elements ([4c9086f](https://github.com/dineeek/ngx-libs-workspace/commit/4c9086fb984811e849d7431d51ac85df0fa9ae5a))
+
 ## [1.1.0](https://github.com/dineeek/ngx-libs-workspace/compare/ngx-time-range-form-field@1.0.0...ngx-time-range-form-field@1.1.0) (2026-12-17)
 
 
